@@ -1,0 +1,471 @@
+<!DOCTYPE html>
+<html class="dark" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Helpufin-Auto | Collectors Auction &amp; Bidding</title>
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;500;600;700;800&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400..900;1,400..900&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    colors: {
+                        "primary": "#0A121E",
+                        "primary-accent": "#1A2C49",
+                        "accent": "#B8860B",
+                        "accent-light": "#D4AF37",
+                        "silver": "#C0C0C0",
+                        "background-dark": "#05080B",
+                    },
+                    fontFamily: {
+                        "display": ["Playfair Display", "serif"],
+                        "sans": ["Montserrat", "sans-serif"],
+                    },
+                },
+            },
+        }
+    </script>
+<style type="text/tailwindcss">
+        @layer components {
+            .luxury-text-gradient {
+                @apply bg-clip-text text-transparent bg-gradient-to-r from-accent via-accent-light to-accent;
+            }
+            .glass-panel {
+                @apply bg-white/5 backdrop-blur-md border border-white/10;
+            }
+            .hero-card-gradient {
+                background: linear-gradient(to top, rgba(10, 18, 30, 0.95) 0%, rgba(10, 18, 30, 0.4) 50%, transparent 100%);
+            }
+            .scrollbar-hide::-webkit-scrollbar {
+                display: none;
+            }
+            .scrollbar-hide {
+                -ms-overflow-style: none;
+                scrollbar-width: none;
+            }
+            .bid-card-hover {
+                @apply transition-all duration-500 hover:shadow-[0_0_30px_rgba(184,134,11,0.15)] hover:border-accent/40;
+            }
+        }
+    </style>
+</head>
+<body class="bg-background-dark text-white font-sans selection:bg-accent selection:text-white">
+<section class="relative pt-6 px-4 sm:px-6 lg:px-8 max-w-[1600px] mx-auto grid grid-cols-1 md:grid-cols-3 gap-4 h-[400px]">
+<a class="group relative overflow-hidden rounded-2xl border border-white/10 flex flex-col justify-end p-8" href="#">
+<div class="absolute inset-0 z-0">
+<img alt="Live Bidding" class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-110" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBQuBylsS_Lp5ckCh6WxbnsTH267dEmgZvhnVt0S0v-P2ns19dlTACg3uJpy8hCGZv-wAXQ1Ad9gHJSsxu95BVZzy81QxhidwiFjcNPWdMvBxnjbo6Du2tU5bxsxS0VDtrKb-ohyMBcxYsANF3cm2UWCQwjlsEBzeXr9HKC12EQyFByzDwIjn0wWi51OfMikLxhPFOheOHDtO1gPMxFxujaWzpXyNtj8LyrTLPFlica5N0mKyOj-p66i-fueLgnfzs-qkgM2kaMZAxx"/>
+<div class="absolute inset-0 hero-card-gradient"></div>
+</div>
+<div class="relative z-10">
+<span class="flex items-center gap-2 text-accent text-xs font-bold tracking-[0.2em] uppercase mb-2 block">
+<span class="size-2 bg-red-600 rounded-full animate-pulse"></span> Live Auction
+            </span>
+<h2 class="text-4xl font-display italic mb-3">Place Bid</h2>
+<p class="text-silver/80 text-sm leading-relaxed max-w-[280px] opacity-0 group-hover:opacity-100 transition-opacity duration-500">
+                Participate in real-time auctions for the world's most coveted automotive treasures.
+            </p>
+<div class="mt-4 flex items-center gap-2 text-accent">
+<span class="text-xs font-bold uppercase tracking-widest">Enter Arena</span>
+<span class="material-symbols-outlined text-sm">gavel</span>
+</div>
+</div>
+</a>
+<a class="group relative overflow-hidden rounded-2xl border border-white/10 flex flex-col justify-end p-8" href="#">
+<div class="absolute inset-0 z-0">
+<img alt="Consign Vehicle" class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-110" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCyz3k6ruFx056_8bBGbQUi7_8v59kxbyhbBjHPM-EZwXA0nFmdfR_uxXgmUOLv2OTqJ0NhbLBU16yGnCp9ZgY1tYrcqJOjcAP4dfIrzBDq4HIu5wnB0aAjx7IUVNeCxiQBsQwKKPDHGPD0fRfQQgRxoGxVuv1NCtYSGflNGjro7i21NUo62RrS4fw2bdK1zRf3V2SUDnOX7eerfqXtft0J10pW2aOruHUak9YAy4zK5loUCXmZJxDDOIna0lpDzffJXc72Naa2gu3A"/>
+<div class="absolute inset-0 hero-card-gradient"></div>
+</div>
+<div class="relative z-10">
+<span class="text-accent text-xs font-bold tracking-[0.2em] uppercase mb-2 block">Submit Lot</span>
+<h2 class="text-4xl font-display italic mb-3">Consign</h2>
+<p class="text-silver/80 text-sm leading-relaxed max-w-[280px] opacity-0 group-hover:opacity-100 transition-opacity duration-500">
+                Achieve world-record prices through our exclusive collector network and global reach.
+            </p>
+<div class="mt-4 flex items-center gap-2 text-accent">
+<span class="text-xs font-bold uppercase tracking-widest">Get Valuated</span>
+<span class="material-symbols-outlined text-sm">sell</span>
+</div>
+</div>
+</a>
+<a class="group relative overflow-hidden rounded-2xl border border-white/10 flex flex-col justify-end p-8" href="#">
+<div class="absolute inset-0 z-0">
+<img alt="Collector Registry" class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-110" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCOtUzLgYo8iDz8EqHTFH0CPbvRosiqYmxTUxdBVQIAWcR7whNEoeJlJ6iJSLguS8igCF0jaHObS6FKo97vdRA1tHRdeqkOr1WJECRMzWmESHNpt-9cQn32cfgk4UhHZRpFVBANBvDW6CrEx6X6ayAlliNTFmcToJtAnLpO1J0Ya-s5_QHCwWgk96TCUfVxCXZE89wBqSbf4V6yoql0sDbbvIapVJGR_Fvm6I0eeKTaugOzUnOdiWd_rt8UUA5iJQG40nHhtacBq9oJ"/>
+<div class="absolute inset-0 hero-card-gradient"></div>
+</div>
+<div class="relative z-10">
+<span class="text-accent text-xs font-bold tracking-[0.2em] uppercase mb-2 block">Elite Member</span>
+<h2 class="text-4xl font-display italic mb-3">Registry</h2>
+<p class="text-silver/80 text-sm leading-relaxed max-w-[280px] opacity-0 group-hover:opacity-100 transition-opacity duration-500">
+                Unlock early access to upcoming lots and private treaty sales for verified collectors.
+            </p>
+<div class="mt-4 flex items-center gap-2 text-accent">
+<span class="text-xs font-bold uppercase tracking-widest">Join Society</span>
+<span class="material-symbols-outlined text-sm">workspace_premium</span>
+</div>
+</div>
+</a>
+</section>
+<section class="max-w-7xl mx-auto px-4 mt-12">
+<div class="glass-panel rounded-2xl p-4 flex flex-col lg:flex-row gap-6 items-center border-white/5 bg-primary-accent/40">
+<div class="relative flex-grow w-full">
+<span class="material-symbols-outlined absolute left-4 top-1/2 -translate-y-1/2 text-accent">search</span>
+<input class="w-full bg-transparent border-none focus:ring-0 pl-12 text-silver placeholder:text-silver/30 font-medium" placeholder="Search Auction Lots (e.g. '1967 GT', 'Rare Classics')..." type="text"/>
+</div>
+<div class="h-10 w-[1px] bg-white/10 hidden lg:block"></div>
+<div class="grid grid-cols-2 sm:flex flex-wrap gap-4 items-center w-full lg:w-auto">
+<div class="flex flex-col">
+<span class="text-[10px] text-accent font-bold uppercase ml-3 mb-1">Status</span>
+<select class="bg-transparent border-none text-silver font-semibold text-sm focus:ring-0 cursor-pointer uppercase tracking-tight py-0">
+<option class="bg-primary">Ending Soon</option>
+<option class="bg-primary">New Listings</option>
+<option class="bg-primary">Live Now</option>
+<option class="bg-primary">Upcoming</option>
+</select>
+</div>
+<div class="flex flex-col">
+<span class="text-[10px] text-accent font-bold uppercase ml-3 mb-1">Make</span>
+<select class="bg-transparent border-none text-silver font-semibold text-sm focus:ring-0 cursor-pointer uppercase tracking-tight py-0">
+<option class="bg-primary">All Brands</option>
+</select>
+</div>
+<div class="flex flex-col">
+<span class="text-[10px] text-accent font-bold uppercase ml-3 mb-1">Bid Range</span>
+<select class="bg-transparent border-none text-silver font-semibold text-sm focus:ring-0 cursor-pointer uppercase tracking-tight py-0">
+<option class="bg-primary">Any Amount</option>
+<option class="bg-primary">$50k - $100k</option>
+<option class="bg-primary">$100k - $500k</option>
+<option class="bg-primary">$500k+</option>
+</select>
+</div>
+<button class="bg-accent hover:bg-accent-light text-primary font-bold px-8 py-4 rounded-xl transition-all shadow-lg shadow-accent/20 col-span-2">
+                Discover Lots
+            </button>
+</div>
+</div>
+</section>
+<section class="py-24 overflow-hidden">
+<div class="max-w-7xl mx-auto px-4 mb-12 flex justify-between items-end">
+<div>
+<h3 class="flex items-center gap-2 text-red-500 text-xs font-bold tracking-[0.4em] uppercase mb-4">
+<span class="size-2 bg-red-500 rounded-full"></span> Live &amp; Upcoming Lots
+            </h3>
+<h2 class="text-5xl font-display">Auction <span class="luxury-text-gradient italic">Showcase</span></h2>
+</div>
+<div class="flex gap-4">
+<button class="size-14 rounded-full border border-white/10 flex items-center justify-center hover:bg-white/5 hover:border-accent hover:text-accent transition-all">
+<span class="material-symbols-outlined">chevron_left</span>
+</button>
+<button class="size-14 rounded-full border border-white/10 flex items-center justify-center hover:bg-white/5 hover:border-accent hover:text-accent transition-all">
+<span class="material-symbols-outlined">chevron_right</span>
+</button>
+</div>
+</div>
+<div class="flex gap-8 px-4 max-w-[1600px] mx-auto overflow-x-auto scrollbar-hide pb-12">
+<div class="min-w-[420px] lg:min-w-[480px] flex-shrink-0 glass-panel rounded-3xl overflow-hidden bid-card-hover group">
+<div class="relative h-[320px]">
+<img alt="Vehicle" class="w-full h-full object-cover transition-transform duration-1000 group-hover:scale-110" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBQuBylsS_Lp5ckCh6WxbnsTH267dEmgZvhnVt0S0v-P2ns19dlTACg3uJpy8hCGZv-wAXQ1Ad9gHJSsxu95BVZzy81QxhidwiFjcNPWdMvBxnjbo6Du2tU5bxsxS0VDtrKb-ohyMBcxYsANF3cm2UWCQwjlsEBzeXr9HKC12EQyFByzDwIjn0wWi51OfMikLxhPFOheOHDtO1gPMxFxujaWzpXyNtj8LyrTLPFlica5N0mKyOj-p66i-fueLgnfzs-qkgM2kaMZAxx"/>
+<div class="absolute top-4 left-4 flex gap-2">
+<span class="bg-red-600/90 text-white text-[10px] font-bold px-3 py-1.5 rounded-full uppercase flex items-center gap-1 backdrop-blur-sm">
+<span class="size-1.5 bg-white rounded-full animate-ping"></span> Live
+                    </span>
+<span class="bg-black/60 text-white text-[10px] font-bold px-3 py-1.5 rounded-full uppercase backdrop-blur-sm">Lot #082</span>
+</div>
+<div class="absolute bottom-4 left-4 right-4 flex justify-between items-end">
+<div class="bg-black/60 backdrop-blur-md px-4 py-2 rounded-xl border border-white/10">
+<p class="text-[10px] text-silver/60 uppercase font-bold tracking-widest mb-1">Time Remaining</p>
+<p class="text-lg font-mono font-bold text-white">04:12:33</p>
+</div>
+</div>
+</div>
+<div class="p-8">
+<div class="flex justify-between items-start mb-4">
+<div>
+<span class="text-accent text-[10px] font-bold uppercase tracking-widest mb-1 block">2023 EDITION</span>
+<h4 class="text-2xl font-display font-bold">GT Heritage Series</h4>
+</div>
+<div class="text-right">
+<p class="text-silver/40 text-[10px] font-bold uppercase">Current Bid</p>
+<p class="text-2xl font-bold text-accent">$245,000</p>
+</div>
+</div>
+<p class="text-silver/70 text-sm leading-relaxed mb-6 border-l-2 border-accent/30 pl-4 italic">
+                    Single-owner example with only 400 delivery miles. Finished in custom "Bespoke Azure" with contrast carbon accents.
+                </p>
+<div class="flex gap-3">
+<button class="flex-grow bg-accent hover:bg-accent-light text-primary font-bold py-4 rounded-xl transition-all uppercase text-xs tracking-widest">
+                        Place Bid
+                    </button>
+<button class="size-12 rounded-xl border border-white/10 flex items-center justify-center hover:bg-white/5 text-silver transition-all">
+<span class="material-symbols-outlined text-lg">favorite</span>
+</button>
+</div>
+</div>
+</div>
+<div class="min-w-[420px] lg:min-w-[480px] flex-shrink-0 glass-panel rounded-3xl overflow-hidden bid-card-hover group">
+<div class="relative h-[320px]">
+<img alt="Vehicle" class="w-full h-full object-cover transition-transform duration-1000 group-hover:scale-110" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBQuBylsS_Lp5ckCh6WxbnsTH267dEmgZvhnVt0S0v-P2ns19dlTACg3uJpy8hCGZv-wAXQ1Ad9gHJSsxu95BVZzy81QxhidwiFjcNPWdMvBxnjbo6Du2tU5bxsxS0VDtrKb-ohyMBcxYsANF3cm2UWCQwjlsEBzeXr9HKC12EQyFByzDwIjn0wWi51OfMikLxhPFOheOHDtO1gPMxFxujaWzpXyNtj8LyrTLPFlica5N0mKyOj-p66i-fueLgnfzs-qkgM2kaMZAxx"/>
+<div class="absolute top-4 left-4 flex gap-2">
+<span class="bg-blue-600/90 text-white text-[10px] font-bold px-3 py-1.5 rounded-full uppercase backdrop-blur-sm">Upcoming</span>
+<span class="bg-black/60 text-white text-[10px] font-bold px-3 py-1.5 rounded-full uppercase backdrop-blur-sm">Lot #083</span>
+</div>
+<div class="absolute bottom-4 left-4 right-4 flex justify-between items-end">
+<div class="bg-black/60 backdrop-blur-md px-4 py-2 rounded-xl border border-white/10">
+<p class="text-[10px] text-silver/60 uppercase font-bold tracking-widest mb-1">Starts In</p>
+<p class="text-lg font-mono font-bold text-white">22:45:00</p>
+</div>
+</div>
+</div>
+<div class="p-8">
+<div class="flex justify-between items-start mb-4">
+<div>
+<span class="text-accent text-[10px] font-bold uppercase tracking-widest mb-1 block">2024 MODEL</span>
+<h4 class="text-2xl font-display font-bold">Vantage Apex</h4>
+</div>
+<div class="text-right">
+<p class="text-silver/40 text-[10px] font-bold uppercase">Reserve</p>
+<p class="text-2xl font-bold text-accent">$189,900</p>
+</div>
+</div>
+<p class="text-silver/70 text-sm leading-relaxed mb-6 border-l-2 border-accent/30 pl-4 italic">
+                    The final production chassis of the Apex series. Featured in several international motoring journals.
+                </p>
+<div class="flex gap-3">
+<button class="flex-grow bg-white/5 hover:bg-white/10 border border-white/10 text-white font-bold py-4 rounded-xl transition-all uppercase text-xs tracking-widest">
+                        View Details
+                    </button>
+<button class="size-12 rounded-xl border border-white/10 flex items-center justify-center hover:bg-white/5 text-silver transition-all">
+<span class="material-symbols-outlined text-lg">notifications</span>
+</button>
+</div>
+</div>
+</div>
+<div class="min-w-[420px] lg:min-w-[480px] flex-shrink-0 glass-panel rounded-3xl overflow-hidden bid-card-hover group">
+<div class="relative h-[320px]">
+<img alt="Vehicle" class="w-full h-full object-cover transition-transform duration-1000 group-hover:scale-110" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCyz3k6ruFx056_8bBGbQUi7_8v59kxbyhbBjHPM-EZwXA0nFmdfR_uxXgmUOLv2OTqJ0NhbLBU16yGnCp9ZgY1tYrcqJOjcAP4dfIrzBDq4HIu5wnB0aAjx7IUVNeCxiQBsQwKKPDHGPD0fRfQQgRxoGxVuv1NCtYSGflNGjro7i21NUo62RrS4fw2bdK1zRf3V2SUDnOX7eerfqXtft0J10pW2aOruHUak9YAy4zK5loUCXmZJxDDOIna0lpDzffJXc72Naa2gu3A"/>
+<div class="absolute top-4 left-4 flex gap-2">
+<span class="bg-red-600/90 text-white text-[10px] font-bold px-3 py-1.5 rounded-full uppercase flex items-center gap-1 backdrop-blur-sm">
+<span class="size-1.5 bg-white rounded-full animate-ping"></span> Live
+                    </span>
+<span class="bg-black/60 text-white text-[10px] font-bold px-3 py-1.5 rounded-full uppercase backdrop-blur-sm">Lot #079</span>
+</div>
+<div class="absolute bottom-4 left-4 right-4 flex justify-between items-end">
+<div class="bg-black/60 backdrop-blur-md px-4 py-2 rounded-xl border border-white/10">
+<p class="text-[10px] text-silver/60 uppercase font-bold tracking-widest mb-1">Time Remaining</p>
+<p class="text-lg font-mono font-bold text-white">00:15:22</p>
+</div>
+</div>
+</div>
+<div class="p-8">
+<div class="flex justify-between items-start mb-4">
+<div>
+<span class="text-accent text-[10px] font-bold uppercase tracking-widest mb-1 block">2022 EDITION</span>
+<h4 class="text-2xl font-display font-bold">Nightfall Sedan</h4>
+</div>
+<div class="text-right">
+<p class="text-silver/40 text-[10px] font-bold uppercase">Current Bid</p>
+<p class="text-2xl font-bold text-accent">$115,500</p>
+</div>
+</div>
+<p class="text-silver/70 text-sm leading-relaxed mb-6 border-l-2 border-accent/30 pl-4 italic">
+                    Ex-CEO company demonstrator. Fully serviced at authorized centers with full documentation since new.
+                </p>
+<div class="flex gap-3">
+<button class="flex-grow bg-accent hover:bg-accent-light text-primary font-bold py-4 rounded-xl transition-all uppercase text-xs tracking-widest">
+                        Place Bid
+                    </button>
+<button class="size-12 rounded-xl border border-white/10 flex items-center justify-center hover:bg-white/5 text-silver transition-all">
+<span class="material-symbols-outlined text-lg">favorite</span>
+</button>
+</div>
+</div>
+</div>
+</div>
+</section>
+<section class="py-24 max-w-[1600px] mx-auto px-4 bg-primary/30">
+<div class="flex flex-col md:flex-row justify-between items-center mb-16 gap-6">
+<div>
+<h2 class="text-4xl font-display mb-2">The <span class="luxury-text-gradient">Collector's Marketplace</span></h2>
+<p class="text-silver/40 font-bold uppercase tracking-widest text-[10px]">Verified Listings &amp; Exclusive Sales</p>
+</div>
+<div class="flex gap-4">
+<button class="px-6 py-2 border border-accent text-accent rounded-full text-xs font-bold uppercase hover:bg-accent hover:text-primary transition-all">All Listings</button>
+<button class="px-6 py-2 border border-white/10 text-silver rounded-full text-xs font-bold uppercase hover:border-white/40 transition-all">Recently Sold</button>
+</div>
+</div>
+<div class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 xl:grid-cols-5 gap-8">
+<div class="group flex flex-col glass-panel rounded-2xl overflow-hidden border-white/5 hover:border-accent/40 transition-all duration-500 bg-primary-accent/20">
+<div class="relative aspect-[4/3] overflow-hidden">
+<div class="absolute top-3 left-3 z-10 px-3 py-1 bg-accent text-primary text-[10px] font-black uppercase tracking-wider rounded">Certified</div>
+<img alt="Car" class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-700" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCyz3k6ruFx056_8bBGbQUi7_8v59kxbyhbBjHPM-EZwXA0nFmdfR_uxXgmUOLv2OTqJ0NhbLBU16yGnCp9ZgY1tYrcqJOjcAP4dfIrzBDq4HIu5wnB0aAjx7IUVNeCxiQBsQwKKPDHGPD0fRfQQgRxoGxVuv1NCtYSGflNGjro7i21NUo62RrS4fw2bdK1zRf3V2SUDnOX7eerfqXtft0J10pW2aOruHUak9YAy4zK5loUCXmZJxDDOIna0lpDzffJXc72Naa2gu3A"/>
+<div class="absolute inset-0 bg-gradient-to-t from-black/80 via-transparent to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-500 flex items-end p-4">
+<button class="w-full bg-white text-black py-2 rounded font-bold text-xs uppercase">View History</button>
+</div>
+</div>
+<div class="p-6 flex flex-col flex-grow">
+<div class="flex justify-between items-start mb-2">
+<h3 class="font-bold text-white truncate text-lg">Grand Tourer Platinum</h3>
+<span class="text-[10px] text-accent font-bold">2023</span>
+</div>
+<div class="flex items-center gap-4 text-[10px] text-silver/50 font-bold uppercase tracking-tighter mb-6">
+<span class="flex items-center gap-1"><span class="material-symbols-outlined text-xs">speed</span> 1,200 Mi</span>
+<span class="flex items-center gap-1"><span class="material-symbols-outlined text-xs">history</span> 1 Owner</span>
+</div>
+<div class="flex justify-between items-center mt-auto pt-4 border-t border-white/10">
+<div>
+<span class="block text-[10px] text-silver/30 font-bold uppercase">Price</span>
+<span class="text-accent font-bold text-xl font-display">$142,000</span>
+</div>
+<span class="material-symbols-outlined text-silver/40 group-hover:text-accent transition-colors">arrow_forward</span>
+</div>
+</div>
+</div>
+<div class="group flex flex-col glass-panel rounded-2xl overflow-hidden border-white/5 hover:border-accent/40 transition-all duration-500 bg-primary-accent/20">
+<div class="relative aspect-[4/3] overflow-hidden">
+<img alt="Car" class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-700" src="https://lh3.googleusercontent.com/aida-public/AB6AXuAvOo6ng5qDfEz1xgorBe_-I1vXNXouzmGBALEq6LuKkv5xdRjAy8iK6e4xQionZ9HETe2IweTXJz-CwKVk3XpW2GzAGYWEx9mfP3P8427mEEsod5rL-V1SgbDWl-rIJZxyAX4edFWA_y_aizbmhbO7FC11tLxnYSPOmMgfxWmXgZDxU2pU4UxmMvnm5dsWDC-l3a45l5FFdtqsQY6QJL3x_agWNGB-SfbsqDgf6B_RCW9L5soyKQBnGerW8ZT9K8WaYY1CHu3sGZe3"/>
+<div class="absolute inset-0 bg-gradient-to-t from-black/80 via-transparent to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-500 flex items-end p-4">
+<button class="w-full bg-white text-black py-2 rounded font-bold text-xs uppercase">View History</button>
+</div>
+</div>
+<div class="p-6 flex flex-col flex-grow">
+<div class="flex justify-between items-start mb-2">
+<h3 class="font-bold text-white truncate text-lg">Roadster S-Line</h3>
+<span class="text-[10px] text-accent font-bold">2022</span>
+</div>
+<div class="flex items-center gap-4 text-[10px] text-silver/50 font-bold uppercase tracking-tighter mb-6">
+<span class="flex items-center gap-1"><span class="material-symbols-outlined text-xs">speed</span> 3,450 Mi</span>
+<span class="flex items-center gap-1"><span class="material-symbols-outlined text-xs">history</span> 2 Owners</span>
+</div>
+<div class="flex justify-between items-center mt-auto pt-4 border-t border-white/10">
+<div>
+<span class="block text-[10px] text-silver/30 font-bold uppercase">Price</span>
+<span class="text-accent font-bold text-xl font-display">$89,500</span>
+</div>
+<span class="material-symbols-outlined text-silver/40 group-hover:text-accent transition-colors">arrow_forward</span>
+</div>
+</div>
+</div>
+<div class="group flex flex-col glass-panel rounded-2xl overflow-hidden border-white/5 hover:border-accent/40 transition-all duration-500 bg-primary-accent/20">
+<div class="relative aspect-[4/3] overflow-hidden">
+<div class="absolute top-3 left-3 z-10 px-3 py-1 bg-accent text-primary text-[10px] font-black uppercase tracking-wider rounded">Certified</div>
+<img alt="Car" class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-700" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBpv--Mw6uYIY4mCdXVea-gojERdI6v67qtRD2mhVlnmouV4oZRQHl5oYCluu_fQi6C2QZpchwRMrlFMcp1dWMua3Lk11vs9X3ZLjtJJGDlDtFzprwAV1OBEm6xgDJymkLHCDppVluHQd88bkMtz4FhwsRg_M4lOH522bNDuqDsKFiLaKCgxcFk40u-xDnW2RAKN3kFTu5HXPFN-XHJ_gRaXTD6VzpexZo3e-Hcz82HlSG48ylm4Car7VJSG3RUIPX0a9lbQq3ZpUwJ"/>
+<div class="absolute inset-0 bg-gradient-to-t from-black/80 via-transparent to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-500 flex items-end p-4">
+<button class="w-full bg-white text-black py-2 rounded font-bold text-xs uppercase">View History</button>
+</div>
+</div>
+<div class="p-6 flex flex-col flex-grow">
+<div class="flex justify-between items-start mb-2">
+<h3 class="font-bold text-white truncate text-lg">Urban Crossover XT</h3>
+<span class="text-[10px] text-accent font-bold">2024</span>
+</div>
+<div class="flex items-center gap-4 text-[10px] text-silver/50 font-bold uppercase tracking-tighter mb-6">
+<span class="flex items-center gap-1"><span class="material-symbols-outlined text-xs">speed</span> 150 Mi</span>
+<span class="flex items-center gap-1"><span class="material-symbols-outlined text-xs">history</span> New</span>
+</div>
+<div class="flex justify-between items-center mt-auto pt-4 border-t border-white/10">
+<div>
+<span class="block text-[10px] text-silver/30 font-bold uppercase">Price</span>
+<span class="text-accent font-bold text-xl font-display">$67,900</span>
+</div>
+<span class="material-symbols-outlined text-silver/40 group-hover:text-accent transition-colors">arrow_forward</span>
+</div>
+</div>
+</div>
+<div class="group flex flex-col glass-panel rounded-2xl overflow-hidden border-white/5 hover:border-accent/40 transition-all duration-500 bg-primary-accent/20">
+<div class="relative aspect-[4/3] overflow-hidden">
+<img alt="Car" class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-700" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCOtUzLgYo8iDz8EqHTFH0CPbvRosiqYmxTUxdBVQIAWcR7whNEoeJlJ6iJSLguS8igCF0jaHObS6FKo97vdRA1tHRdeqkOr1WJECRMzWmESHNpt-9cQn32cfgk4UhHZRpFVBANBvDW6CrEx6X6ayAlliNTFmcToJtAnLpO1J0Ya-s5_QHCwWgk96TCUfVxCXZE89wBqSbf4V6yoql0sDbbvIapVJGR_Fvm6I0eeKTaugOzUnOdiWd_rt8UUA5iJQG40nHhtacBq9oJ"/>
+<div class="absolute inset-0 bg-gradient-to-t from-black/80 via-transparent to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-500 flex items-end p-4">
+<button class="w-full bg-white text-black py-2 rounded font-bold text-xs uppercase">View History</button>
+</div>
+</div>
+<div class="p-6 flex flex-col flex-grow">
+<div class="flex justify-between items-start mb-2">
+<h3 class="font-bold text-white truncate text-lg">Electric Vision Pro</h3>
+<span class="text-[10px] text-accent font-bold">2023</span>
+</div>
+<div class="flex items-center gap-4 text-[10px] text-silver/50 font-bold uppercase tracking-tighter mb-6">
+<span class="flex items-center gap-1"><span class="material-symbols-outlined text-xs">speed</span> 5,200 Mi</span>
+<span class="flex items-center gap-1"><span class="material-symbols-outlined text-xs">history</span> 1 Owner</span>
+</div>
+<div class="flex justify-between items-center mt-auto pt-4 border-t border-white/10">
+<div>
+<span class="block text-[10px] text-silver/30 font-bold uppercase">Price</span>
+<span class="text-accent font-bold text-xl font-display">$105,000</span>
+</div>
+<span class="material-symbols-outlined text-silver/40 group-hover:text-accent transition-colors">arrow_forward</span>
+</div>
+</div>
+</div>
+<div class="group flex flex-col glass-panel rounded-2xl overflow-hidden border-white/5 hover:border-accent/40 transition-all duration-500 bg-primary-accent/20">
+<div class="relative aspect-[4/3] overflow-hidden">
+<div class="absolute top-3 left-3 z-10 px-3 py-1 bg-red-600 text-white text-[10px] font-black uppercase tracking-wider rounded">Hot Listing</div>
+<img alt="Car" class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-700" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBQuBylsS_Lp5ckCh6WxbnsTH267dEmgZvhnVt0S0v-P2ns19dlTACg3uJpy8hCGZv-wAXQ1Ad9gHJSsxu95BVZzy81QxhidwiFjcNPWdMvBxnjbo6Du2tU5bxsxS0VDtrKb-ohyMBcxYsANF3cm2UWCQwjlsEBzeXr9HKC12EQyFByzDwIjn0wWi51OfMikLxhPFOheOHDtO1gPMxFxujaWzpXyNtj8LyrTLPFlica5N0mKyOj-p66i-fueLgnfzs-qkgM2kaMZAxx"/>
+<div class="absolute inset-0 bg-gradient-to-t from-black/80 via-transparent to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-500 flex items-end p-4">
+<button class="w-full bg-white text-black py-2 rounded font-bold text-xs uppercase">View History</button>
+</div>
+</div>
+<div class="p-6 flex flex-col flex-grow">
+<div class="flex justify-between items-start mb-2">
+<h3 class="font-bold text-white truncate text-lg">Alpine Sport Coupe</h3>
+<span class="text-[10px] text-accent font-bold">2022</span>
+</div>
+<div class="flex items-center gap-4 text-[10px] text-silver/50 font-bold uppercase tracking-tighter mb-6">
+<span class="flex items-center gap-1"><span class="material-symbols-outlined text-xs">speed</span> 2,100 Mi</span>
+<span class="flex items-center gap-1"><span class="material-symbols-outlined text-xs">history</span> 1 Owner</span>
+</div>
+<div class="flex justify-between items-center mt-auto pt-4 border-t border-white/10">
+<div>
+<span class="block text-[10px] text-silver/30 font-bold uppercase">Price</span>
+<span class="text-accent font-bold text-xl font-display">$125,400</span>
+</div>
+<span class="material-symbols-outlined text-silver/40 group-hover:text-accent transition-colors">arrow_forward</span>
+</div>
+</div>
+</div>
+</div>
+</section>
+<footer class="bg-primary pt-20 pb-10 border-t border-white/5">
+<div class="max-w-7xl mx-auto px-4 grid grid-cols-1 md:grid-cols-4 gap-12 mb-20">
+<div class="col-span-1 md:col-span-1">
+<h1 class="text-2xl font-bold mb-6">Helpufin<span class="text-accent">-Auto</span></h1>
+<p class="text-silver/50 text-sm leading-relaxed mb-8">
+                The global benchmark for luxury automotive auctions, providing a transparent and sophisticated platform for the world's finest collectors.
+            </p>
+</div>
+<div>
+<h4 class="text-white font-bold mb-6 uppercase tracking-widest text-xs">Auction House</h4>
+<ul class="space-y-4 text-silver/60 text-sm">
+<li><a class="hover:text-accent transition-colors" href="#">Live Auctions</a></li>
+<li><a class="hover:text-accent transition-colors" href="#">Upcoming Lots</a></li>
+<li><a class="hover:text-accent transition-colors" href="#">Past Results</a></li>
+<li><a class="hover:text-accent transition-colors" href="#">Bidding Rules</a></li>
+</ul>
+</div>
+<div>
+<h4 class="text-white font-bold mb-6 uppercase tracking-widest text-xs">Services</h4>
+<ul class="space-y-4 text-silver/60 text-sm">
+<li><a class="hover:text-accent transition-colors" href="#">Auction Valuation</a></li>
+<li><a class="hover:text-accent transition-colors" href="#">Secure Logistics</a></li>
+<li><a class="hover:text-accent transition-colors" href="#">Buyer's Premium</a></li>
+<li><a class="hover:text-accent transition-colors" href="#">Private Sales</a></li>
+</ul>
+</div>
+<div>
+<h4 class="text-white font-bold mb-6 uppercase tracking-widest text-xs">Alerts</h4>
+<p class="text-silver/60 text-sm mb-4">Get notified when rare lots matching your profile go live.</p>
+<div class="flex">
+<input class="bg-white/5 border-none focus:ring-1 focus:ring-accent rounded-l-lg w-full text-sm" placeholder="Your Email" type="text"/>
+<button class="bg-accent text-primary px-4 rounded-r-lg font-bold">SUBSCRIBE</button>
+</div>
+</div>
+</div>
+<div class="max-w-7xl mx-auto px-4 pt-10 border-t border-white/5 text-center">
+<p class="text-[10px] text-silver/30 font-bold uppercase tracking-[0.3em]">
+            © 2024 Helpufin-Auto Auctions. All Rights Reserved. Licensed Auctioneer #882910.
+        </p>
+</div>
+</footer>
+
+</body></html>

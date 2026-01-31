@@ -1,0 +1,83 @@
+<!DOCTYPE html> <!-- HTML5 doctype. -->
+<html lang="en"> <!-- HTML start with lang. -->
+<head> <!-- Head. -->
+    <meta charset="UTF-8"> <!-- Encoding. -->
+    <meta name="viewport" content="width=device-width, initial-scale=1.0"> <!-- Viewport. -->
+    <title>Home</title> <!-- Title. -->
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js"></script> <!-- Supabase CDN. -->
+</head> <!-- End head. -->
+<body> <!-- Body. -->
+    <h1>Welcome to Home Page</h1> <!-- Heading. -->
+    <div id="user-info"></div> <!-- Div to display user info. -->
+    <h2>All Users</h2> <!-- Heading for users table. -->
+    <table id="users-table" border="1"> <!-- Table with border for visibility, ID for JS. -->
+        <thead> <!-- Table head. -->
+            <tr> <!-- Table row. -->
+                <th>ID</th> <!-- Table header for ID. -->
+                <th>Username</th> <!-- Header for username. -->
+                <th>Created At</th> <!-- Header for created at. -->
+            </tr> <!-- End row. -->
+        </thead> <!-- End thead. -->
+        <tbody></tbody> <!-- Table body, empty for dynamic content. -->
+    </table> <!-- End table. -->
+    <p><a href="login.html">Log In</a> | <a href="signup.html">Sign Up</a></p> <!-- Links to login and sign up. -->
+
+    <script> <!-- Script. -->
+        // Supabase credentials.
+        const SUPABASE_URL = 'https://lsxkwufxagkrajekgxta.supabase.co'; // URL constant.
+        const SUPABASE_KEY = 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6ImxzeGt3dWZ4YWdrcmFqZWtneHRhIiwicm9sZSI6ImFub24iLCJpYXQiOjE3Njk0MDIzNTMsImV4cCI6MjA4NDk3ODM1M30.hO3g4ohGUvYV2nLkF6dVa31z3drpohUsQ0Lt5jouAmw'; // Key constant.
+        
+        // Initialize client.
+        const supabase = Supabase.createClient(SUPABASE_URL, SUPABASE_KEY); // Creates client.
+        
+        // Function to check if user is logged in and display info.
+        async function checkUser() { // Defines an async function to check user.
+            const { data: { user } } = await supabase.auth.getUser(); // Gets current user asynchronously.
+            
+            // Get the user info div.
+            const userInfo = document.getElementById('user-info'); // Selects user-info div.
+            
+            // If user is logged in.
+            if (user) { // Checks if user exists.
+                userInfo.innerHTML = `<p>Welcome, ${user.email}! You are tracked in Supabase.</p>`; // Sets HTML to welcome message with email.
+            } else { // If not logged in.
+                userInfo.innerHTML = '<p>You are not logged in. <a href="login.html">Log In</a></p>'; // Sets message with login link.
+            }
+        } // End function.
+        
+        // Function to fetch and display all users from profiles table.
+        async function fetchUsers() { // Async function to fetch users.
+            const { data, error } = await supabase // Queries the profiles table.
+                .from('profiles') // Selects profiles table.
+                .select('*'); // Selects all columns.
+            
+            // Handle error.
+            if (error) { // If error.
+                console.error('Error fetching users:', error); // Logs error to console.
+                return; // Exit.
+            }
+            
+            // Get the table body.
+            const tableBody = document.querySelector('#users-table tbody'); // Selects tbody element.
+            
+            // Clear existing rows.
+            tableBody.innerHTML = ''; // Clears inner HTML of tbody.
+            
+            // Loop through data and add rows.
+            data.forEach((profile) => { // Iterates over each profile in data.
+                const row = document.createElement('tr'); // Creates a new table row element.
+                row.innerHTML = ` // Sets the row's HTML.
+                    <td>${profile.id}</td> // Table cell for ID.
+                    <td>${profile.username}</td> // Cell for username.
+                    <td>${profile.created_at}</td> // Cell for created at.
+                `; // Ends HTML template.
+                tableBody.appendChild(row); // Appends the row to tbody.
+            }); // End forEach.
+        } // End function.
+        
+        // Call functions on page load.
+        checkUser(); // Calls checkUser.
+        fetchUsers(); // Calls fetchUsers.
+    </script> <!-- End script. -->
+</body> <!-- End body. -->
+</html> <!-- End HTML. -->

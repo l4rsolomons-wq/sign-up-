@@ -1,0 +1,802 @@
+<!DOCTYPE html>
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Helpufin-Auto | Gritty Foundry &amp; Industrial Precision</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@200;400;500;700;800&amp;family=JetBrains+Mono:wght@300;400;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    colors: {
+                        "primary": "#F2F2F2",
+                        "navy-deep": "#121212","navy-surface": "#1A1A1A","accent-gold": "#967E49","accent-silver": "#71797E","industrial-gray": "#3D3D3D","border-tech": "rgba(150, 126, 73, 0.2)",
+                    },
+                    fontFamily: {
+                        "display": ["Manrope", "sans-serif"],
+                        "mono": ["JetBrains Mono", "monospace"]
+                    },
+                    borderRadius: {
+                        "none": "0",
+                        "sm": "0.125rem",
+                        "DEFAULT": "0",
+                        "lg": "0",
+                    },
+                },
+            },
+        }
+    </script>
+<style type="text/tailwindcss">@layer base {
+    body {
+        font-family: "Manrope", sans-serif;
+        } . font-mono {
+        font-family: "JetBrains Mono", monospace;
+        }
+    }
+.tech-border {
+    border: 1px solid rgba(150, 126, 73, 0.3)
+    }
+.blueprint-grid {
+    background-image: linear-gradient(rgba(0, 0, 0, 0.07) 1px, transparent 1px), linear-gradient(90deg, rgba(0, 0, 0, 0.07) 1px, transparent 1px);
+    background-size: 30px 30px;
+    background-color: #D6D6D6;}
+.tactile-input {
+    box-shadow: inset 0 2px 8px rgba(0, 0, 0, 0.4);
+    background: #121212;
+    border-color: #3D3D3D;
+    color: #E2E8F0
+    }
+.segmented-btn {
+    border: 1px solid #121212;
+    transition: all 0.2s ease;
+    color: #121212
+    }
+.segmented-btn.active {
+    background: #121212;
+    color: #967E49;
+    border-color: #121212
+    }
+.action-panel-overlay {
+    background: linear-gradient(to bottom, rgba(18, 18, 18, 0.4) 0%, rgba(18, 18, 18, 0.98) 100%)
+    }
+.noise-texture {
+    background-image: url(https://lh3.googleusercontent.com/aida-public/AB6AXuAlduFh7WNGQy5r6SdNdLBEFfArEpwNKpuWTSGQcT9OEOVnsD-YmxXECJ9BMRCEpZ2QR6o6NjjE7pDxKmC0-81GenQJ6RVsaFKfR4UPWEMduH-LuSEmIXSbY-P-gTnA4YoREkXu70j4N3mIFZw4sdFwAwehQK78T1zmm-orCSBglhS9NQWkYkZFF0UdeIAIkLy653uDQ1OL04SFQtWYcNM5O_LCb7kxtILfEfECU5_lA2IPP8jbxllvTpkiukRNm-C8zsJ7OObuk3n9);
+    opacity: 0.15;
+    pointer-events: none
+    }
+.action-cta {
+    background: transparent;
+    border: 1px solid #967E49;
+    color: #967E49;
+    transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1)
+    }
+.action-cta:hover {
+    background: #967E49;
+    border-color: #967E49;
+    color: #121212;
+    transform: translatex(4px)
+    }
+.custom-scrollbar::-webkit-scrollbar {
+    display: none
+    }
+.custom-scrollbar {
+    -ms-overflow-style: none;
+    scrollbar-width: none
+    }
+.concrete-texture {
+    background-image: url(https://lh3.googleusercontent.com/aida-public/AB6AXuBnHmz-N4LzjDkZzUX6I97mfxxn38WHe4WZgXHWZX80jC3TV8Dyo0EEeQtb4Syr35e7soZ6d_o13_xH8pRbIuwy5g_Rzs2csibss4Eu7UCM1GsoxH3g6YTT4s7VYxJxPuWIobME4_4bZbyjr9tAe3CpOWjCIme_LwTEdsa1sa_feV-4MM1R-OjH2Mv88WOKxcjNRAaF8XU4oOOEjv3-PKdOHYScS2Hu5YFe-10O9CndynoP5i3Bd-H0Uku8zQNQhzhyTYsb30kYZG29);
+    background-blend-mode: multiply
+    }</style>
+</head>
+<body class="bg-primary text-navy-deep min-h-screen blueprint-grid">
+<header class="relative z-50 bg-navy-deep border-b border-accent-gold/30 px-6 lg:px-20">
+<div class="max-w-[1440px] mx-auto flex items-center justify-between h-20">
+<div class="flex items-center gap-3">
+<div class="size-10 text-accent-gold border border-accent-gold/40 p-1.5 bg-black">
+<svg fill="none" viewBox="0 0 48 48" xmlns="http://www.w3.org/2000/svg">
+<path d="M42.4379 44C42.4379 44 36.0744 33.9038 41.1692 24C46.8624 12.9336 42.2078 4 42.2078 4L7.01134 4C7.01134 4 11.6577 12.932 5.96912 23.9969C0.876273 33.9029 7.27094 44 7.27094 44L42.4379 44Z" fill="currentColor"></path>
+</svg>
+</div>
+<div>
+<h1 class="text-xl font-extrabold tracking-[0.2em] uppercase text-white">Helpufin<span class="text-accent-gold">-</span>Auto</h1>
+<p class="text-[8px] uppercase tracking-[0.4em] text-accent-gold font-mono">Foundry Division / 001</p>
+</div>
+</div>
+<nav class="hidden md:flex items-center gap-12">
+<a class="text-[10px] font-mono tracking-widest text-white/70 hover:text-accent-gold transition-colors uppercase flex items-center gap-2" href="#">
+<span class="size-1 bg-accent-gold"></span> Inventory
+                </a>
+<a class="text-[10px] font-mono tracking-widest text-white/70 hover:text-accent-gold transition-colors uppercase" href="#">Specifications</a>
+<a class="text-[10px] font-mono tracking-widest text-white/70 hover:text-accent-gold transition-colors uppercase" href="#">Assembly</a>
+<a class="text-[10px] font-mono tracking-widest text-white/70 hover:text-accent-gold transition-colors uppercase" href="#">Logistics</a>
+</nav>
+<button class="bg-accent-gold border border-accent-gold/50 text-navy-deep font-bold px-8 py-2 text-[10px] uppercase tracking-widest hover:bg-white hover:text-black transition-all">
+                Authorized Access
+            </button>
+</div>
+</header>
+<main class="relative">
+<div class="relative h-[75vh] w-full overflow-hidden border-b border-navy-deep">
+<div class="absolute inset-0 flex">
+<div class="w-full h-full bg-center bg-cover brightness-50 contrast-125 saturate-50" style="background-image: url('https://lh3.googleusercontent.com/aida-public/AB6AXuAV_EYAEaRZ0iP7ZdJpYPf2AtVoPHC_F4L8HaUv-Xke_SZsyEJu4fAEVEzeezHLWPExZvhQeoJa242UldTSTyv3xEBHMUrpcahKuSaHrVE3w558gvq37ejdqV7ZPemzJNLJz23SIUG0v8HExiTwqWZBmO7EwR7Cqfrdy5BeDtFSbLGclvRM9jz1irCUbtRAuMbaVKDwOqVRJ3QpOrTZbxy-rP9QWv6EFRDcIHXDOIuRYFeDIoVAnBitYIOCaQD8pgA7JCk0qpuabkh-');">
+<div class="absolute inset-0 bg-gradient-to-r from-navy-deep via-navy-deep/20 to-transparent"></div>
+</div>
+</div>
+<div class="absolute inset-0 flex flex-col items-start justify-center px-10 lg:px-24">
+<div class="border-l-8 border-accent-gold pl-8">
+<span class="font-mono text-accent-gold uppercase tracking-[0.4em] text-xs font-bold block mb-4">Unit Specification: 2024.V8.LT</span>
+<h2 class="text-6xl md:text-8xl font-black text-white tracking-tighter leading-none mb-6 uppercase">
+                        Engineered<br/>to <span class="text-accent-gold italic">Excel</span>
+</h2>
+<div class="flex flex-col gap-2 max-w-lg">
+<p class="text-accent-silver text-sm font-mono leading-relaxed bg-navy-deep/80 backdrop-blur-md p-4 border border-accent-gold/10">Systematic refinement of automotive luxury. Sharp geometric precision meeting high-performance output. Discover the technical superior.</p>
+<div class="mt-8 flex gap-6">
+<div class="flex flex-col">
+<span class="text-xs font-mono text-accent-gold font-bold">0-100 KM/H</span>
+<span class="text-2xl font-bold text-white">2.8s</span>
+</div>
+<div class="w-px bg-accent-gold/30 h-10"></div>
+<div class="flex flex-col">
+<span class="text-xs font-mono text-accent-gold font-bold">TORQUE</span>
+<span class="text-2xl font-bold text-white">850 NM</span>
+</div>
+</div>
+</div>
+</div>
+</div>
+<div class="absolute top-10 right-10 size-20 border border-accent-gold/10 pointer-events-none">
+<div class="absolute top-0 left-0 size-2 bg-accent-gold"></div>
+<div class="absolute bottom-0 right-0 size-2 bg-accent-gold"></div>
+</div>
+</div>
+<section class="w-full grid grid-cols-1 md:grid-cols-3 border-b border-navy-deep">
+<div class="relative h-[400px] group overflow-hidden border-r border-navy-deep/40">
+<img alt="Buy Modern Vehicle" class="absolute inset-0 w-full h-full object-cover group-hover:scale-105 transition-transform duration-1000 grayscale brightness-40" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBYwGq9iKM9g-IskA13VDrloZsKidZgksI4pv8NVlO4AWPr5MSfplQnAss4GZu8GWv1RUcN07oH3N2U2yhIRszrIlGZyzJboupwfvA4mJJTM5h7D2L8tM6PQugKRU4IiHwTVhdHJBYFHzvmqBMDoS75txP64yPTos2vCoDoXZ9rHdP_tYWoZvFtNQHyZch7oT2eKLmNWWqmNdY-g_UvptsuI3-M_JNMdeK5D4H4GpXF1lYBdNXfuO4MW25af4wZk3sI7XAOYNhFUWob"/>
+<div class="absolute inset-0 action-panel-overlay"></div>
+<div class="absolute inset-0 noise-texture"></div>
+<div class="absolute inset-0 flex flex-col justify-end p-10 z-10">
+<div class="relative">
+<span class="font-mono text-accent-gold text-[10px] tracking-[0.5em] uppercase font-bold block mb-2">Acquisition</span>
+<h3 class="text-4xl font-black tracking-tighter mb-4 uppercase text-white">Buy</h3>
+<p class="text-accent-silver text-xs font-mono mb-8 max-w-[240px] leading-relaxed">Access our high-performance inventory of technically superior units.</p>
+<button class="action-cta flex items-center gap-4 px-6 py-3 text-[9px] font-mono tracking-[0.4em] uppercase">
+                            Initialize Catalog <span class="material-symbols-outlined text-sm">arrow_forward</span>
+</button>
+</div>
+</div>
+</div>
+<div class="relative h-[400px] group overflow-hidden border-r border-navy-deep/40">
+<img alt="Sell Classic Vehicle" class="absolute inset-0 w-full h-full object-cover group-hover:scale-105 transition-transform duration-1000 grayscale brightness-40" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBe5ajxR3uxIPSJb7vLE3tckS5Xvl2N2lhQKeNUnIy0X2bAr-HtpbQzJJUrDZnjmXv4tpCla8JlJYXyJlHCjf3RmmlylmeRy9GodxhCEPE47ScMjcuT9Z9ZcoakSUzw-hFx2l9tqT4mgzYHXX_ZlhByGL2Nr9hfRPggfteY1d4URsq_B2Q0efMW6HtkLiXavLYXwDuOCME5qYaY9bwVlcWNcrSQTlEL-Smg4cal0Ri4s_N_tySDLM9fC2EtQkHf-c-MJIg8fdo7pulg"/>
+<div class="absolute inset-0 action-panel-overlay"></div>
+<div class="absolute inset-0 noise-texture"></div>
+<div class="absolute inset-0 flex flex-col justify-end p-10 z-10">
+<div class="relative">
+<span class="font-mono text-accent-gold text-[10px] tracking-[0.5em] uppercase font-bold block mb-2">Liquidation</span>
+<h3 class="text-4xl font-black tracking-tighter mb-4 uppercase text-white">Sell</h3>
+<p class="text-accent-silver text-xs font-mono mb-8 max-w-[240px] leading-relaxed">Secure premium valuations for your precision-engineered assets.</p>
+<button class="action-cta flex items-center gap-4 px-6 py-3 text-[9px] font-mono tracking-[0.4em] uppercase">
+                            Submit Asset <span class="material-symbols-outlined text-sm">arrow_forward</span>
+</button>
+</div>
+</div>
+</div>
+<div class="relative h-[400px] group overflow-hidden">
+<img alt="Finance Application" class="absolute inset-0 w-full h-full object-cover group-hover:scale-105 transition-transform duration-1000 grayscale brightness-40" src="https://lh3.googleusercontent.com/aida-public/AB6AXuAFkslwCUdH_lmeVE5wjPNYAaZ2XykuuASl5mWq01SOitxygqUoqnygLwh6T6nwTpUAZ6Fc2_xj4xbJ0B36fk9t7GlivSGVoOokfQ6erzh9PmKhZy3bxSE53yEzuYrYjr9t0L3woYhkOmCOmVq-qsoBhmKhEOPx5pelSOVDBoq94LcoJnhFJ7KnPr-94b5yKSi1sR2Z1RBkm62rdpL1ET06dv5iy5ZfCSeC78jiaOMbvuF8qBlzO4m62nQcQSVwzKHrs9-E5YJuwJj3"/>
+<div class="absolute inset-0 action-panel-overlay"></div>
+<div class="absolute inset-0 noise-texture"></div>
+<div class="absolute inset-0 flex flex-col justify-end p-10 z-10">
+<div class="relative">
+<span class="font-mono text-accent-gold text-[10px] tracking-[0.5em] uppercase font-bold block mb-2">Capital Allocation</span>
+<h3 class="text-4xl font-black tracking-tighter mb-4 uppercase text-white">Apply</h3>
+<p class="text-accent-silver text-xs font-mono mb-8 max-w-[240px] leading-relaxed">Bespoke financial frameworks tailored for high-value logistics.</p>
+<button class="action-cta flex items-center gap-4 px-6 py-3 text-[9px] font-mono tracking-[0.4em] uppercase">
+                            Deploy Request <span class="material-symbols-outlined text-sm">arrow_forward</span>
+</button>
+</div>
+</div>
+</div>
+</section>
+<section class="bg-industrial-gray border-b border-navy-deep concrete-texture relative z-30">
+<div class="max-w-[1440px] mx-auto p-6 lg:p-10">
+<div class="flex flex-col lg:flex-row gap-8 items-end">
+<div class="flex-1 grid grid-cols-1 md:grid-cols-3 gap-4 w-full">
+<div class="flex flex-col gap-2">
+<label class="text-[10px] font-mono text-white/60 font-bold uppercase tracking-widest">Global Search</label>
+<div class="relative">
+<input class="w-full bg-navy-deep border-0 tactile-input p-3 text-sm font-mono focus:ring-1 focus:ring-accent-gold text-white placeholder:text-white/20" placeholder="REF_CODE / MODEL / SERIES" type="text"/>
+<span class="material-symbols-outlined absolute right-3 top-2.5 text-accent-gold text-xl">search</span>
+</div>
+</div>
+<div class="flex flex-col gap-2">
+<label class="text-[10px] font-mono text-white/60 font-bold uppercase tracking-widest">Propulsion Type</label>
+<select class="w-full bg-navy-deep border-0 tactile-input p-3 text-sm font-mono focus:ring-1 focus:ring-accent-gold text-white">
+<option>ALL SYSTEMS</option>
+<option>V8 BITURBO</option>
+<option>V12 NATURALLY ASPIRATED</option>
+<option>FULLY ELECTRIC</option>
+</select>
+</div>
+<div class="flex flex-col gap-2">
+<label class="text-[10px] font-mono text-white/60 font-bold uppercase tracking-widest">Price Bracket (USD)</label>
+<div class="flex items-center gap-2">
+<input class="w-full bg-navy-deep border-0 tactile-input p-3 text-sm font-mono text-white text-center" placeholder="MIN" type="text"/>
+<span class="text-white/40 font-bold font-mono">-</span>
+<input class="w-full bg-navy-deep border-0 tactile-input p-3 text-sm font-mono text-white text-center" placeholder="MAX" type="text"/>
+</div>
+</div>
+</div>
+<div class="w-full lg:w-auto flex flex-col gap-2">
+<label class="text-[10px] font-mono text-white/60 font-bold uppercase tracking-widest">Availability Status</label>
+<div class="flex">
+<button class="segmented-btn active px-6 py-3 text-[10px] font-mono uppercase tracking-widest bg-navy-deep text-accent-gold border-navy-deep">Stock</button>
+<button class="segmented-btn px-6 py-3 text-[10px] font-mono uppercase tracking-widest border-l-0 bg-transparent text-white border-navy-deep/20 hover:bg-navy-deep/20 transition-colors">Incoming</button>
+<button class="segmented-btn px-6 py-3 text-[10px] font-mono uppercase tracking-widest border-l-0 bg-transparent text-white border-navy-deep/20 hover:bg-navy-deep/20 transition-colors">Ordered</button>
+</div>
+</div>
+<button class="bg-accent-gold hover:bg-white text-navy-deep font-black px-10 py-3.5 text-xs uppercase tracking-[0.2em] transition-all flex items-center gap-2 border border-black shadow-lg">
+<span class="material-symbols-outlined text-sm">filter_list</span>
+                        Execute Search
+                    </button>
+</div>
+</div>
+</section>
+<section class="max-w-[1440px] mx-auto px-6 py-20 relative group/slider">
+<div class="flex items-baseline justify-between mb-12 border-b-2 border-navy-deep pb-6">
+<h3 class="text-2xl font-black tracking-widest uppercase text-navy-deep">Inventory <span class="text-accent-gold">Catalog</span></h3>
+<span class="font-mono text-[10px] text-navy-deep/60 font-bold">TOTAL_RECORDS: 124 UNITS</span>
+</div>
+<div class="relative">
+<button class="absolute -left-6 top-1/2 -translate-y-1/2 z-20 size-14 flex items-center justify-center text-accent-gold bg-navy-deep backdrop-blur-sm border border-accent-gold/30 hover:bg-accent-gold hover:text-navy-deep transition-all shadow-2xl">
+<span class="material-symbols-outlined text-3xl font-bold">chevron_left</span>
+</button>
+<button class="absolute -right-6 top-1/2 -translate-y-1/2 z-20 size-14 flex items-center justify-center text-accent-gold bg-navy-deep backdrop-blur-sm border border-accent-gold/30 hover:bg-accent-gold hover:text-navy-deep transition-all shadow-2xl">
+<span class="material-symbols-outlined text-3xl font-bold">chevron_right</span>
+</button>
+<div class="overflow-hidden">
+<div class="flex gap-6 overflow-x-auto custom-scrollbar snap-x snap-mandatory">
+<div class="bg-navy-deep p-6 group flex-none w-full md:w-[calc(33.333%-16px)] snap-start shadow-2xl border-t-4 border-accent-gold">
+<div class="relative aspect-[16/9] mb-6 overflow-hidden bg-black">
+<img alt="Vehicle" class="w-full h-full object-cover grayscale brightness-40 group-hover:brightness-60 group-hover:grayscale-0 transition-all duration-700" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBYwGq9iKM9g-IskA13VDrloZsKidZgksI4pv8NVlO4AWPr5MSfplQnAss4GZu8GWv1RUcN07oH3N2U2yhIRszrIlGZyzJboupwfvA4mJJTM5h7D2L8tM6PQugKRU4IiHwTVhdHJBYFHzvmqBMDoS75txP64yPTos2vCoDoXZ9rHdP_tYWoZvFtNQHyZch7oT2eKLmNWWqmNdY-g_UvptsuI3-M_JNMdeK5D4H4GpXF1lYBdNXfuO4MW25af4wZk3sI7XAOYNhFUWob"/>
+<div class="absolute top-4 left-4 bg-navy-deep px-3 py-1 text-[9px] font-mono text-accent-gold border border-accent-gold/40">
+                                    REF_ID: 9823-X
+                                </div>
+</div>
+<div class="flex justify-between items-start mb-4">
+<div>
+<p class="text-[10px] font-mono text-accent-silver/50 uppercase mb-1">Grand Tourer / Edition 01</p>
+<h4 class="text-xl font-bold tracking-tight text-white">SILVER GHOST V8</h4>
+</div>
+<div class="text-right">
+<span class="text-lg font-mono text-accent-gold font-bold">$342,000</span>
+</div>
+</div>
+<div class="grid grid-cols-2 gap-px bg-white/5 border border-white/5 mb-6">
+<div class="bg-navy-surface p-3 border-r border-b border-white/5">
+<p class="text-[8px] font-mono text-accent-silver/40 uppercase">Chassis Material</p>
+<p class="text-[11px] font-mono text-white/90">Carbon Fiber Monocoque</p>
+</div>
+<div class="bg-navy-surface p-3 border-b border-white/5">
+<p class="text-[8px] font-mono text-accent-silver/40 uppercase">Transmission</p>
+<p class="text-[11px] font-mono text-white/90">8-Speed Sequential</p>
+</div>
+<div class="bg-navy-surface p-3 border-r border-white/5">
+<p class="text-[8px] font-mono text-accent-silver/40 uppercase">Odometer</p>
+<p class="text-[11px] font-mono text-white/90">000042 KM</p>
+</div>
+<div class="bg-navy-surface p-3">
+<p class="text-[8px] font-mono text-accent-silver/40 uppercase">Output</p>
+<p class="text-[11px] font-mono text-white/90">720 HP / 537 KW</p>
+</div>
+</div>
+<button class="w-full py-4 bg-accent-gold text-navy-deep font-bold text-[10px] font-mono uppercase tracking-[0.3em] transition-all hover:bg-white border border-accent-gold">
+                                Full Technical Data
+                            </button>
+</div>
+<div class="bg-navy-deep p-6 group flex-none w-full md:w-[calc(33.333%-16px)] snap-start shadow-2xl border-t-4 border-accent-gold">
+<div class="relative aspect-[16/9] mb-6 overflow-hidden bg-black">
+<img alt="Vehicle" class="w-full h-full object-cover grayscale brightness-40 group-hover:brightness-60 group-hover:grayscale-0 transition-all duration-700" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBe5ajxR3uxIPSJb7vLE3tckS5Xvl2N2lhQKeNUnIy0X2bAr-HtpbQzJJUrDZnjmXv4tpCla8JlJYXyJlHCjf3RmmlylmeRy9GodxhCEPE47ScMjcuT9Z9ZcoakSUzw-hFx2l9tqT4mgzYHXX_ZlhByGL2Nr9hfRPggfteY1d4URsq_B2Q0efMW6HtkLiXavLYXwDuOCME5qYaY9bwVlcWNcrSQTlEL-Smg4cal0Ri4s_N_tySDLM9fC2EtQkHf-c-MJIg8fdo7pulg"/>
+<div class="absolute top-4 left-4 bg-navy-deep px-3 py-1 text-[9px] font-mono text-accent-gold border border-accent-gold/40">
+                                    REF_ID: 1045-H
+                                </div>
+</div>
+<div class="flex justify-between items-start mb-4">
+<div>
+<p class="text-[10px] font-mono text-accent-silver/50 uppercase mb-1">Heritage Sedan / Bespoke</p>
+<h4 class="text-xl font-bold tracking-tight text-white">V8 CONTINENTAL</h4>
+</div>
+<div class="text-right">
+<span class="text-lg font-mono text-accent-gold font-bold">$289,500</span>
+</div>
+</div>
+<div class="grid grid-cols-2 gap-px bg-white/5 border border-white/5 mb-6">
+<div class="bg-navy-surface p-3 border-r border-b border-white/5">
+<p class="text-[8px] font-mono text-accent-silver/40 uppercase">Interior Trim</p>
+<p class="text-[11px] font-mono text-white/90">Machined Aluminium</p>
+</div>
+<div class="bg-navy-surface p-3 border-b border-white/5">
+<p class="text-[8px] font-mono text-accent-silver/40 uppercase">Drive</p>
+<p class="text-[11px] font-mono text-white/90">All-Wheel Drive</p>
+</div>
+<div class="bg-navy-surface p-3 border-r border-white/5">
+<p class="text-[8px] font-mono text-accent-silver/40 uppercase">Odometer</p>
+<p class="text-[11px] font-mono text-white/90">001250 KM</p>
+</div>
+<div class="bg-navy-surface p-3">
+<p class="text-[8px] font-mono text-accent-silver/40 uppercase">Output</p>
+<p class="text-[11px] font-mono text-white/90">560 HP / 417 KW</p>
+</div>
+</div>
+<button class="w-full py-4 bg-accent-gold text-navy-deep font-bold text-[10px] font-mono uppercase tracking-[0.3em] transition-all hover:bg-white border border-accent-gold">
+                                Full Technical Data
+                            </button>
+</div>
+<div class="bg-navy-deep p-6 group flex-none w-full md:w-[calc(33.333%-16px)] snap-start shadow-2xl border-t-4 border-accent-gold">
+<div class="relative aspect-[16/9] mb-6 overflow-hidden bg-black">
+<img alt="Vehicle" class="w-full h-full object-cover grayscale brightness-40 group-hover:brightness-60 group-hover:grayscale-0 transition-all duration-700" src="https://lh3.googleusercontent.com/aida-public/AB6AXuAFkslwCUdH_lmeVE5wjPNYAaZ2XykuuASl5mWq01SOitxygqUoqnygLwh6T6nwTpUAZ6Fc2_xj4xbJ0B36fk9t7GlivSGVoOokfQ6erzh9PmKhZy3bxSE53yEzuYrYjr9t0L3woYhkOmCOmVq-qsoBhmKhEOPx5pelSOVDBoq94LcoJnhFJ7KnPr-94b5yKSi1sR2Z1RBkm62rdpL1ET06dv5iy5ZfCSeC78jiaOMbvuF8qBlzO4m62nQcQSVwzKHrs9-E5YJuwJj3"/>
+<div class="absolute top-4 left-4 bg-navy-deep px-3 py-1 text-[9px] font-mono text-accent-gold border border-accent-gold/40">
+                                    REF_ID: 7721-C
+                                </div>
+</div>
+<div class="flex justify-between items-start mb-4">
+<div>
+<p class="text-[10px] font-mono text-accent-silver/50 uppercase mb-1">Hypercar / Aerodynamic</p>
+<h4 class="text-xl font-bold tracking-tight text-white">AERO CONCEPT EVO</h4>
+</div>
+<div class="text-right">
+<span class="text-lg font-mono text-accent-gold font-bold">$1,450,000</span>
+</div>
+</div>
+<div class="grid grid-cols-2 gap-px bg-white/5 border border-white/5 mb-6">
+<div class="bg-navy-surface p-3 border-r border-b border-white/5">
+<p class="text-[8px] font-mono text-accent-silver/40 uppercase">Downforce</p>
+<p class="text-[11px] font-mono text-white/90">1200KG @ 250KM/H</p>
+</div>
+<div class="bg-navy-surface p-3 border-b border-white/5">
+<p class="text-[8px] font-mono text-accent-silver/40 uppercase">Weight</p>
+<p class="text-[11px] font-mono text-white/90">1340KG Dry</p>
+</div>
+<div class="bg-navy-surface p-3 border-r border-white/5">
+<p class="text-[8px] font-mono text-accent-silver/40 uppercase">Odometer</p>
+<p class="text-[11px] font-mono text-white/90">000000 KM</p>
+</div>
+<div class="bg-navy-surface p-3">
+<p class="text-[8px] font-mono text-accent-silver/40 uppercase">Output</p>
+<p class="text-[11px] font-mono text-white/90">1100 HP / Hybrid</p>
+</div>
+</div>
+<button class="w-full py-4 bg-accent-gold text-navy-deep font-bold text-[10px] font-mono uppercase tracking-[0.3em] transition-all hover:bg-white border border-accent-gold">
+                                Full Technical Data
+                            </button>
+</div>
+</div>
+</div>
+</div>
+<div class="mt-12 flex flex-col md:flex-row items-center justify-between gap-6">
+<div class="flex items-center gap-3">
+<div class="size-3 bg-accent-gold"></div>
+<div class="size-3 bg-navy-deep"></div>
+<div class="size-3 bg-navy-deep/20"></div>
+<div class="size-3 bg-navy-deep/20"></div>
+</div>
+<a class="text-[10px] font-mono uppercase tracking-[0.4em] text-navy-deep font-bold hover:text-accent-gold flex items-center gap-4 group" href="#">
+                    View All Inventory
+                    <span class="h-0.5 w-8 bg-navy-deep group-hover:w-12 group-hover:bg-accent-gold transition-all"></span>
+</a>
+</div>
+</section>
+</main>
+
+  <section class="bg-background-light py-16 dark:bg-[#151c2a]">
+        <!-- Services / feature cards section -->
+        <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+            <div class="grid grid-cols-1 gap-8 md:grid-cols-3">
+                <!-- Card 1: Premium Services -->
+                <div class="group flex flex-col items-start rounded-2xl bg-white p-8 shadow-sm transition-all hover:-translate-y-1 hover:shadow-md dark:bg-background-dark dark:shadow-none dark:border dark:border-gray-800">
+                    <div class="mb-6 flex size-14 items-center justify-center rounded-xl bg-primary/10 text-primary group-hover:bg-primary group-hover:text-white transition-colors">
+                        <span class="material-symbols-outlined text-3xl">build_circle</span>
+                    </div>
+                    <h3 class="mb-3 text-xl font-bold text-text-main dark:text-white">Premium Services</h3>
+                    <p class="mb-6 text-sm leading-relaxed text-text-muted dark:text-gray-400">
+                        Vehicle Finance - New and Pre-Owned Vehicles, First Time Buyer Guide, Balloon/Residual Finance, Fleet Finance, Insuarance
+                    </p>
+                    <a class="mt-auto flex items-center text-sm font-bold text-primary hover:text-accent" href="services.html">
+                        Services <span class="material-symbols-outlined ml-1 text-base">arrow_forward</span>
+                    </a>
+                </div>
+                <!-- Card 2: Exclusive Fleet Solutions -->
+                <div class="group flex flex-col items-start rounded-2xl bg-white p-8 shadow-sm transition-all hover:-translate-y-1 hover:shadow-md dark:bg-background-dark dark:shadow-none dark:border dark:border-gray-800">
+                    <div class="mb-6 flex size-14 items-center justify-center rounded-xl bg-accent/20 text-accent group-hover:bg-accent group-hover:text-white transition-colors">
+                        <span class="material-symbols-outlined text-3xl">local_shipping</span>
+                    </div>
+                    <h3 class="mb-3 text-xl font-bold text-text-main dark:text-white">Exclusive Fleet Solutions</h3>
+                    <p class="mb-6 text-sm leading-relaxed text-text-muted dark:text-gray-400">
+                        Comprehensive fleet management for businesses. From acquisition to disposal, we optimize your operations.
+                    </p>
+                    <a class="mt-auto flex items-center text-sm font-bold text-primary hover:text-accent" href="fleet.html">
+                        Explore Fleet <span class="material-symbols-outlined ml-1 text-base">arrow_forward</span>
+                    </a>
+                </div>
+                <!-- Card 3: Tailored Finance -->
+                <div class="group flex flex-col items-start rounded-2xl bg-white p-8 shadow-sm transition-all hover:-translate-y-1 hover:shadow-md dark:bg-background-dark dark:shadow-none dark:border dark:border-gray-800">
+                    <div class="mb-6 flex size-14 items-center justify-center rounded-xl bg-primary/10 text-primary group-hover:bg-primary group-hover:text-white transition-colors">
+                        <span class="material-symbols-outlined text-3xl">account_balance_wallet</span>
+                    </div>
+                    <h3 class="mb-3 text-xl font-bold text-text-main dark:text-white">Tailored Finance</h3>
+                    <p class="mb-6 text-sm leading-relaxed text-text-muted dark:text-gray-400">
+                        Quick and transparent financing options tailored to your budget. Get pre-approved in minutes without impact.
+                    </p>
+                    <a class="mt-auto flex items-center text-sm font-bold text-primary hover:text-accent" href="apply.html">
+                        Apply Now <span class="material-symbols-outlined ml-1 text-base">arrow_forward</span>
+                    </a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="bg-gradient-to-br from-primary/10 to-primary/5 py-20 dark:from-background-dark/70 dark:to-background-darker/70">
+        <!-- Automotive guides / resources section -->
+        <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+            <div class="flex flex-col lg:flex-row items-center gap-12">
+                <div class="lg:w-1/2 text-center lg:text-left">
+                    <span class="mb-4 inline-block rounded-full bg-primary/10 px-4 py-1.5 text-sm font-bold text-primary dark:text-gray-200 dark:bg-primary/20">
+                        Empower Your Drive
+                    </span>
+                    <h2 class="mb-6 text-4xl sm:text-5xl font-extrabold leading-tight tracking-tight text-text-main dark:text-white">
+                        Navigate Your <br class="hidden sm:inline"/><span class="luxury-text-gradient">Automotive World</span>
+                    </h2>
+                    <p class="text-lg text-text-muted dark:text-gray-300 max-w-xl mx-auto lg:mx-0">
+                        Unlock expert insights, practical advice, and comprehensive guides to master every aspect of car ownership.
+                    </p>
+                </div>
+                <div class="lg:w-1/2 grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 w-full">
+                    <!-- Guide cards grid -->
+                    <div class="group flex flex-col items-start rounded-xl bg-white p-6 shadow-md transition-all hover:-translate-y-1 hover:shadow-lg dark:bg-[#1a2332] dark:border dark:border-gray-800">
+                        <div class="mb-4 flex size-12 items-center justify-center rounded-lg bg-primary/10 text-primary group-hover:bg-primary group-hover:text-white transition-colors">
+                            <span class="material-symbols-outlined text-2xl">build</span>
+                        </div>
+                        <h3 class="mb-2 text-lg font-bold text-text-main dark:text-white">Maintenance Tips</h3>
+                        <p class="text-sm text-text-muted dark:text-gray-400">
+                            Keep your car in top condition with essential care advice.
+                        </p>
+                        <a class="mt-4 text-sm font-semibold text-primary hover:text-accent flex items-center" href="maintain.html">
+                            Learn More <span class="material-symbols-outlined ml-1 text-base">arrow_forward</span>
+                        </a>
+                    </div>
+                    <div class="group flex flex-col items-start rounded-xl bg-white p-6 shadow-md transition-all hover:-translate-y-1 hover:shadow-lg dark:bg-[#1a2332] dark:border dark:border-gray-800">
+                        <div class="mb-4 flex size-12 items-center justify-center rounded-lg bg-accent/20 text-accent group-hover:bg-accent group-hover:text-white transition-colors">
+                            <span class="material-symbols-outlined text-2xl">shopping_bag</span>
+                        </div>
+                        <h3 class="mb-2 text-lg font-bold text-text-main dark:text-white">Buying Guides</h3>
+                        <p class="text-sm text-text-muted dark:text-gray-400">
+                            Make informed decisions when purchasing your next vehicle.
+                        </p>
+                        <a class="mt-4 text-sm font-semibold text-primary hover:text-accent flex items-center" href="buy-guide.html">
+                            Read Guide <span class="material-symbols-outlined ml-1 text-base">arrow_forward</span>
+                        </a>
+                    </div>
+                    <div class="group flex flex-col items-start rounded-xl bg-white p-6 shadow-md transition-all hover:-translate-y-1 hover:shadow-lg dark:bg-[#1a2332] dark:border dark:border-gray-800">
+                        <div class="mb-4 flex size-12 items-center justify-center rounded-lg bg-primary/10 text-primary group-hover:bg-primary group-hover:text-white transition-colors">
+                            <span class="material-symbols-outlined text-2xl">directions</span>
+                        </div>
+                        <h3 class="mb-2 text-lg font-bold text-text-main dark:text-white">Road Trip Prep</h3>
+                        <p class="text-sm text-text-muted dark:text-gray-400">
+                            Prepare for epic adventures with our essential packing tips.
+                        </p>
+                        <a class="mt-4 text-sm font-semibold text-primary hover:text-accent flex items-center" href="road-trip.html">
+                            Get Ready <span class="material-symbols-outlined ml-1 text-base">arrow_forward</span>
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="py-20 dark:bg-background-dark">
+        <!-- Featured vehicles / inventory section -->
+        <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+            <div class="mb-10 flex flex-col justify-between gap-4 sm:flex-row sm:items-end">
+                <div>
+                    <h2 class="text-3xl font-extrabold tracking-tight text-text-main dark:text-white">Handpicked Selections for the Discerning Connoisseur</h2>
+                    <p class="mt-2 text-text-muted dark:text-gray-400">Explore our exclusive range of premium automobiles</p>
+                </div>
+                <a class="flex items-center text-sm font-bold text-primary hover:underline hover:text-accent" href="buy2.html">
+                    View All Inventory <span class="material-symbols-outlined ml-1 text-lg">arrow_right_alt</span>
+                </a>
+            </div>
+            <div class="grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-4">
+                <!-- Vehicle card 1: BMW X5 -->
+                <div class="group flex flex-col overflow-hidden rounded-xl border border-gray-200 bg-white transition-all hover:border-accent/50 hover:shadow-lg dark:border-gray-800 dark:bg-[#1a2332]">
+                    <div class="relative aspect-[4/3] w-full overflow-hidden bg-gray-200">
+                        <div class="absolute left-3 top-3 z-10 rounded bg-accent px-2 py-1 text-xs font-bold uppercase text-white">Exclusive Offer</div>
+                        <div class="h-full w-full bg-cover bg-center transition-transform duration-500 group-hover:scale-110" data-alt="Sleek, modern white luxury SUV parked elegantly" style="background-image: url('https://lh3.googleusercontent.com/aida-public/AB6AXuCOtUzLgYo8iDz8EqHTFH0CPbvRosiqYmxTUxdBVQIAWcR7whNEoeJlJ6iJSLguS8igCF0jaHObS6FKo97vdRA1tHRdeqkOr1WJECRMzWmESHNpt-9cQn32cfgk4UhHZRpFVBANBvDW6CrEx6X6ayAlliNTFmcToJtAnLpO1J0Ya-s5_QHCwWgk96TCUfVxCXZE89wBqSbf4V6yoql0sDbbvIapVJGR_Fvm6I0eeKTaugOzUnOdiWd_rt8UUA5iJQG40nHhtacBq9oJ');"></div>
+                        <button class="absolute bottom-3 right-3 flex size-8 items-center justify-center rounded-full bg-white/90 text-gray-700 shadow-sm hover:text-red-500">
+                            <span class="material-symbols-outlined text-lg">favorite</span>
+                        </button>
+                    </div>
+                    <div class="flex flex-1 flex-col p-4">
+                        <div class="mb-1 text-xs font-medium text-text-muted uppercase tracking-wider">2023 • SUV</div>
+                        <h3 class="text-lg font-bold text-text-main dark:text-white">BMW X5 xDrive40i</h3>
+                        <div class="mt-2 flex items-center gap-2 text-sm text-text-muted dark:text-gray-400">
+                            <span class="flex items-center gap-1"><span class="material-symbols-outlined text-base">speed</span> 12k mi</span>
+                            <span class="h-1 w-1 rounded-full bg-gray-300"></span>
+                            <span>Automatic</span>
+                        </div>
+                        <div class="mt-4 flex items-center justify-between border-t border-gray-200 pt-4 dark:border-gray-700">
+                            <span class="text-xl font-bold text-primary">R1,082,000</span>
+                            <span class="text-xs font-medium text-text-muted">Est. R16,072/mo</span>
+                        </div>
+                    </div>
+                </div>
+                <!-- Vehicle card 2: Mercedes-Benz C 300 -->
+                <div class="group flex flex-col overflow-hidden rounded-xl border border-gray-200 bg-white transition-all hover:border-accent/50 hover:shadow-lg dark:border-gray-800 dark:bg-[#1a2332]">
+                    <div class="relative aspect-[4/3] w-full overflow-hidden bg-gray-200">
+                        <div class="absolute left-3 top-3 z-10 rounded bg-primary px-2 py-1 text-xs font-bold uppercase text-white">Certified</div>
+                        <div class="h-full w-full bg-cover bg-center transition-transform duration-500 group-hover:scale-110" data-alt="Elegant silver Mercedes-Benz C-Class in a sophisticated urban setting" style="background-image: url('https://lh3.googleusercontent.com/aida-public/AB6AXuCyz3k6ruFx056_8bBGbQUi7_8v59kxbyhbBjHPM-EZwXA0nFmdfR_uxXgmUOLv2OTqJ0NhbLBU16yGnCp9ZgY1tYrcqJOjcAP4dfIrzBDq4HIu5wnB0aAjx7IUVNeCxiQBsQwKKPDHGPD0fRfQQgRxoGxVuv1NCtYSGflNGjro7i21NUo62RrS4fw2bdK1zRf3V2SUDnOX7eerfqXtft0J10pW2aOruHUak9YAy4zK5loUCXmZJxDDOIna0lpDzffJXc72Naa2gu3A');"></div>
+                        <button class="absolute bottom-3 right-3 flex size-8 items-center justify-center rounded-full bg-white/90 text-gray-700 shadow-sm hover:text-red-500">
+                            <span class="material-symbols-outlined text-lg">favorite</span>
+                        </button>
+                    </div>
+                    <div class="flex flex-1 flex-col p-4">
+                        <div class="mb-1 text-xs font-medium text-text-muted uppercase tracking-wider">2022 • Sedan</div>
+                        <h3 class="text-lg font-bold text-text-main dark:text-white">Mercedes-Benz C 300</h3>
+                        <div class="mt-2 flex items-center gap-2 text-sm text-text-muted dark:text-gray-400">
+                            <span class="flex items-center gap-1"><span class="material-symbols-outlined text-base">speed</span> 5k mi</span>
+                            <span class="h-1 w-1 rounded-full bg-gray-300"></span>
+                            <span>Automatic</span>
+                        </div>
+                        <div class="mt-4 flex items-center justify-between border-t border-gray-200 pt-4 dark:border-gray-700">
+                            <span class="text-xl font-bold text-primary">R796,000</span>
+                            <span class="text-xs font-medium text-text-muted">Est. R11,808/mo</span>
+                        </div>
+                    </div>
+                </div>
+                <!-- Vehicle card 3: Ford Mustang GT -->
+                <div class="group flex flex-col overflow-hidden rounded-xl border border-gray-200 bg-white transition-all hover:border-accent/50 hover:shadow-lg dark:border-gray-800 dark:bg-[#1a2332]">
+                    <div class="relative aspect-[4/3] w-full overflow-hidden bg-gray-200">
+                        <div class="h-full w-full bg-cover bg-center transition-transform duration-500 group-hover:scale-110" data-alt="Dynamic shot of a red luxury sports coupe on a winding road" style="background-image: url('https://lh3.googleusercontent.com/aida-public/AB6AXuAvOo6ng5qDfEz1xgorBe_-I1vXNXouzmGBALEq6LuKkv5xdRjAy8iK6e4xQionZ9HETe2IweTXJz-CwKVk3XpW2GzAGYWEx9mfP3P8427mEEsod5rL-V1SgbDWl-rIJZxyAX4edFWA_y_aizbmhbO7FC11tLxnYSPOmMgfxWmXgZDxU2pU4UxmMvnm5dsWDC-l3a45l5FFdtqsQY6QJL3x_agWNGB-SfbsqDgf6B_RCW9L5soyKQBnGerW8ZT9K8WaYY1CHu3sGZe3');"></div>
+                        <button class="absolute bottom-3 right-3 flex size-8 items-center justify-center rounded-full bg-white/90 text-gray-700 shadow-sm hover:text-red-500">
+                            <span class="material-symbols-outlined text-lg">favorite</span>
+                        </button>
+                    </div>
+                    <div class="flex flex-1 flex-col p-4">
+                        <div class="mb-1 text-xs font-medium text-text-muted uppercase tracking-wider">2021 • Coupe</div>
+                        <h3 class="text-lg font-bold text-text-main dark:text-white">Ford Mustang GT</h3>
+                        <div class="mt-2 flex items-center gap-2 text-sm text-text-muted dark:text-gray-400">
+                            <span class="flex items-center gap-1"><span class="material-symbols-outlined text-base">speed</span> 18k mi</span>
+                            <span class="h-1 w-1 rounded-full bg-gray-300"></span>
+                            <span>Manual</span>
+                        </div>
+                        <div class="mt-4 flex items-center justify-between border-t border-gray-200 pt-4 dark:border-gray-700">
+                            <span class="text-xl font-bold text-primary">R589,000</span>
+                            <span class="text-xs font-medium text-text-muted">Est. R8,856/mo</span>
+                        </div>
+                    </div>
+                </div>
+                <!-- Vehicle card 4: Audi Q5 -->
+                <div class="group flex flex-col overflow-hidden rounded-xl border border-gray-200 bg-white transition-all hover:border-accent/50 hover:shadow-lg dark:border-gray-800 dark:bg-[#1a2332]">
+                    <div class="relative aspect-[4/3] w-full overflow-hidden bg-gray-200">
+                        <div class="h-full w-full bg-cover bg-center transition-transform duration-500 group-hover:scale-110" data-alt="Sophisticated gray Audi Q5 SUV in an executive setting" style="background-image: url('https://lh3.googleusercontent.com/aida-public/AB6AXuBpv--Mw6uYIY4mCdXVea-gojERdI6v67qtRD2mhVlnmouV4oZRQHl5oYCluu_fQi6C2QZpchwRMrlFMcp1dWMua3Lk11vs9X3ZLjtJJGDlDtFzprwAV1OBEm6xgDJymkLHCDppVluHQd88bkMtz4FhwsRg_M4lOH522bNDuqDsKFiLaKCgxcFk40u-xDnW2RAKN3kFTu5HXPFN-XHJ_gRaXTD6VzpexZo3e-Hcz82HlSG48ylm4Car7VJSG3RUIPX0a9lbQq3ZpUwJ');"></div>
+                        <button class="absolute bottom-3 right-3 flex size-8 items-center justify-center rounded-full bg-white/90 text-gray-700 shadow-sm hover:text-red-500">
+                            <span class="material-symbols-outlined text-lg">favorite</span>
+                        </button>
+                    </div>
+                    <div class="flex flex-1 flex-col p-4">
+                        <div class="mb-1 text-xs font-medium text-text-muted uppercase tracking-wider">2023 • SUV</div>
+                        <h3 class="text-lg font-bold text-text-main dark:text-white">Audi Q5 Premium</h3>
+                        <div class="mt-2 flex items-center gap-2 text-sm text-text-muted dark:text-gray-400">
+                            <span class="flex items-center gap-1"><span class="material-symbols-outlined text-base">speed</span> 8k mi</span>
+                            <span class="h-1 w-1 rounded-full bg-gray-300"></span>
+                            <span>Automatic</span>
+                        </div>
+                        <div class="mt-4 flex items-center justify-between border-t border-gray-200 pt-4 dark:border-gray-700">
+                            <span class="text-xl font-bold text-primary">R860,000</span>
+                            <span class="text-xs font-medium text-text-muted">Est. R12,954/mo</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="border-y border-gray-200 bg-white py-12 dark:border-gray-800 dark:bg-[#151c2a]">
+        <!-- Trusted partners / dealerships section -->
+        <div class="mx-auto max-w-7xl px-4 text-center sm:px-6 lg:px-8">
+            <p class="mb-8 text-sm font-semibold uppercase tracking-widest text-text-muted">Trusted by leading luxury dealerships</p>
+            <div class="flex flex-wrap items-center justify-center gap-8 opacity-60 grayscale transition-all hover:grayscale-0 sm:gap-16">
+                <div class="flex items-center gap-2 text-2xl font-bold text-gray-800 dark:text-white"><span class="material-symbols-outlined text-4xl">toys</span> Prestige Motors</div>
+                <div class="flex items-center gap-2 text-2xl font-bold text-gray-800 dark:text-white"><span class="material-symbols-outlined text-4xl">commute</span> Elite Drive</div>
+                <div class="flex items-center gap-2 text-2xl font-bold text-gray-800 dark:text-white"><span class="material-symbols-outlined text-4xl">local_taxi</span> Grand Auto</div>
+                <div class="flex items-center gap-2 text-2xl font-bold text-gray-800 dark:text-white"><span class="material-symbols-outlined text-4xl">airport_shuttle</span> Premier Fleet</div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="bg-[#0b0e11] border-t border-white/5 pt-16 pb-8">
+        <!-- Footer section with multiple columns -->
+        <div class="container mx-auto px-6">
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-12 mb-12">
+                <!-- Four-column footer layout -->
+                <div class="space-y-4">
+                    <!-- Brand and description column -->
+                    <div class="flex items-center gap-2">
+                        <div class="size-8 bg-gradient-to-br from-primary to-blue-600 rounded flex items-center justify-center text-white">
+                            <span class="material-symbols-outlined text-lg">directions_car</span>
+                        </div>
+                        <h4 class="text-xl font-bold text-white">Helpufin <span class="text-primary">Auto</span></h4>
+                    </div>
+                    <p class="text-gray-400 text-sm leading-relaxed">
+                        Helpufin Auto is a proud partner of <a class="text-primary hover:text-accent hover:underline" href="#">Helpufin.co.za</a>. We simplify the car buying journey with transparency, speed, and security.
+                    </p>
+                    <div class="flex gap-4 pt-6">
+                        <!-- Social media icons in footer -->
+                        <a class="size-10 flex items-center justify-center rounded-full bg-white/5 hover:bg-primary/20 text-gray-400 hover:text-primary transition-all" href="https://www.tiktok.com/@helpufin" aria-label="TikTok">
+                            <svg class="w-5 h-5 fill-current" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M19.59 6.69a4.83 4.83 0 0 1-3.77-4.25V2h-3.45v13.67a2.89 2.89 0 0 1-5.2 1.74 2.89 2.89 0 0 1 2.31-4.64 2.93 2.93 0 0 1 .88.13V9.4a6.84 6.84 0 0 0-1-.05A6.33 6.33 0 0 0 5 20.1a6.34 6.34 0 0 0 10.86-4.43v-7a8.16 8.16 0 0 0 4.77 1.52v-3.4a4.85 4.85 0 0 1-1-.1z"></path></svg>
+                        </a>
+                        <a class="size-10 flex items-center justify-center rounded-full bg-white/5 hover:bg-primary/20 text-gray-400 hover:text-primary transition-all" href="https://web.facebook.com/HelpUFin?_rdc=1&_rdr#" aria-label="Facebook">
+                            <svg class="w-5 h-5 fill-current" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M24 12.073c0-6.627-5.373-12-12-12s-12 5.373-12 12c0 5.99 4.388 10.954 10.125 11.854v-8.385H7.078v-3.47h3.047V9.43c0-3.007 1.792-4.669 4.533-4.669 1.312 0 2.686.235 2.686.235v2.953H15.83c-1.491 0-1.956.925-1.956 1.874v2.25h3.328l-.532 3.47h-2.796v8.385C19.612 23.027 24 18.062 24 12.073z"></path></svg>
+                        </a>
+                        <a class="size-10 flex items-center justify-center rounded-full bg-white/5 hover:bg-primary/20 text-gray-400 hover:text-primary transition-all" href="https://www.instagram.com/helpufin/" aria-label="Instagram">
+                            <svg class="w-5 h-5 fill-current" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.069-4.85.069-3.204 0-3.584-.011-4.849-.069-3.229-.148-4.771-1.664-4.919-4.919-.059-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zM12 0C8.741 0 8.333.014 7.053.072 2.695.272.273 2.69.073 7.052.014 8.333 0 8.741 0 12c0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98C8.333 23.986 8.741 24 12 24c3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98C15.668.014 15.259 0 12 0zm0 5.838a6.162 6.162 0 1 0 0 12.324 6.162 6.162 0 0 0 0-12.324zM12 16a4 4 0 1 1 0-8 4 4 0 0 1 0 8zm6.406-11.845a1.44 1.44 0 1 0 0 2.881 1.44 1.44 0 0 0 0-2.881z"></path></svg>
+                        </a>
+                    </div>
+                </div>
+                <div>
+                    <!-- Marketplace links column -->
+                    <h5 class="text-white font-bold mb-4">Marketplace</h5>
+                    <ul class="space-y-2 text-sm text-gray-400">
+                        <li><a class="hover:text-primary transition-colors" href="all-vehicles.html">Browse Cars</a></li>
+                        <li><a class="hover:text-primary transition-colors" href="sell.html">Sell Your Car</a></li>
+                        <li><a class="hover:text-primary transition-colors" href="#">Car Valuation</a></li>
+                        <li><a class="hover:text-primary transition-colors" href="#">Dealer Portal</a></li>
+                    </ul>
+                </div>
+                <div>
+                    <!-- Support links column -->
+                    <h5 class="text-white font-bold mb-4">Support</h5>
+                    <ul class="space-y-2 text-sm text-gray-400">
+                        <li><a class="hover:text-primary transition-colors" href="#">Help Center</a></li>
+                        <li><a class="hover:text-primary transition-colors" href="#">Financing FAQ</a></li>
+                        <li><a class="hover:text-primary transition-colors" href="contact.html">Contact Us</a></li>
+                    </ul>
+                </div>
+                <div>
+                    <!-- Newsletter subscription column -->
+                    <h5 class="text-white font-bold mb-4">Stay Updated</h5>
+                    <p class="text-sm text-gray-400 mb-4">Latest arrivals and price drops directly to your inbox.</p>
+                    <form class="flex gap-2">
+                        <input class="bg-white/5 border border-white/10 rounded-lg px-4 py-2 text-sm text-white placeholder-gray-500 w-full focus:ring-1 focus:ring-primary focus:border-primary outline-none" placeholder="Email address" type="email"/>
+                        <button class="bg-primary hover:bg-blue-600 text-white rounded-lg px-3 flex items-center justify-center transition-colors">
+                            <span class="material-symbols-outlined">send</span>
+                        </button>
+                    </form>
+                </div>
+            </div>
+            <div class="border-t border-white/5 pt-8 flex flex-col md:flex-row justify-between items-center gap-4">
+                <!-- Footer bottom bar with copyright and legal links -->
+                <p class="text-xs text-gray-500">© 2023 Helpufin Auto. All rights reserved. A subsidiary of Helpufin Group.</p>
+                <div class="flex gap-6 text-xs text-gray-500">
+                    <a class="hover:text-white" href="#">Privacy Policy</a>
+                    <a class="hover:text-white" href="#">Terms of Service</a>
+                    <a class="hover:text-white" href="#">Cookie Policy</a>
+                </div>
+            </div>
+        </div>
+    </footer>
+    <script>
+// ===============================================
+// VEHICLE SAVE / UNSAVE FEATURE – index.html
+// ===============================================
+
+// Extracts all necessary data from a vehicle card to store when saved
+function getVehicleData(card) {
+  // Vehicle name (e.g., "Mercedes-Benz C 300")
+  const name = card.querySelector('h3').textContent.trim();
+
+  // Year and type line (e.g., "2022 • Sedan")
+  const yearTypeLine = card.querySelector('div.mb-1')?.textContent.trim() || '';
+  const [year, type] = yearTypeLine.split(' • ').map(s => s.trim());
+
+  // Mileage (inside the speed icon span – we grab the text after the icon)
+  const mileageSpan = card.querySelector('div.mt-2 span.flex.items-center.gap-1');
+  const mileage = mileageSpan ? mileageSpan.textContent.trim().replace('speed', '').trim() : '';
+
+  // Price (e.g., "R796,000")
+  const price = card.querySelector('span.text-xl.font-bold').textContent.trim();
+
+  // Main image URL – extracted from the background-image CSS style
+  const bgDiv = card.querySelector('div.h-full.w-full.bg-cover');
+  const style = bgDiv?.getAttribute('style') || '';
+  const match = style.match(/url\(['"]?(.*?)['"]?\)/);
+  const imageUrl = match ? match[1] : '';
+
+  // Unique ID to identify this exact vehicle (prevents duplicates)
+  const id = `${name}-${year}-${mileage.replace(/\s+/g, '')}-${price.replace(/\D/g, '')}`;
+
+  return { id, name, year, type, mileage, price, imageUrl };
+}
+
+// Checks if a vehicle with the given ID is already in localStorage
+function isSaved(id) {
+  const saved = JSON.parse(localStorage.getItem('savedVehicles') || '[]');
+  return saved.some(v => v.id === id);
+}
+
+// Handles clicking the heart button – saves or unsaves the vehicle
+function toggleSave(card) {
+  const vehicle = getVehicleData(card);                // Get data for this card
+  let saved = JSON.parse(localStorage.getItem('savedVehicles') || '[]'); // Load current saved list
+
+  const index = saved.findIndex(v => v.id === vehicle.id); // Is it already saved?
+  const heartBtn = card.querySelector('button.absolute.bottom-3.right-3'); // Heart button
+  const heartIcon = heartBtn.querySelector('span.material-symbols-outlined'); // Icon inside
+
+  if (index > -1) {
+    // === UNSAVE ===
+    saved.splice(index, 1);                           // Remove from array
+    heartIcon.textContent = 'favorite_border';        // Change to outline heart
+    heartBtn.classList.remove('text-red-500');        // Remove red color
+    showToast('Removed from saved');                  // Feedback to user
+  } else {
+    // === SAVE ===
+    saved.push(vehicle);                              // Add to array
+    heartIcon.textContent = 'favorite';               // Change to filled heart
+    heartBtn.classList.add('text-red-500');           // Make heart red
+    showToast('Vehicle saved');                       // Feedback to user
+  }
+
+  // Save updated list back to localStorage
+  localStorage.setItem('savedVehicles', JSON.stringify(saved));
+}
+
+// Updates the heart icon to reflect current saved status when page loads
+function updateHeartIcon(card) {
+  const vehicle = getVehicleData(card);
+  const heartBtn = card.querySelector('button.absolute.bottom-3.right-3');
+  const heartIcon = heartBtn.querySelector('span.material-symbols-outlined');
+
+  if (isSaved(vehicle.id)) {
+    heartIcon.textContent = 'favorite';               // Filled heart if saved
+    heartBtn.classList.add('text-red-500');           // Red color
+  } else {
+    heartIcon.textContent = 'favorite_border';        // Outline heart if not saved
+    heartBtn.classList.remove('text-red-500');        // Gray/default color
+  }
+}
+
+// Simple toast notification that appears briefly in bottom-right corner
+function showToast(message) {
+  const toast = document.createElement('div');
+  toast.textContent = message;
+  toast.className = 'fixed bottom-6 right-6 z-50 bg-gray-800 text-white px-6 py-3 rounded-lg shadow-xl text-sm font-medium';
+  document.body.appendChild(toast);
+  // Auto-remove after 3 seconds
+  setTimeout(() => toast.remove(), 3000);
+}
+
+// Main initialization – runs when the page fully loads
+document.addEventListener('DOMContentLoaded', () => {
+  // Find all vehicle cards on the page
+  const cards = document.querySelectorAll('div.group.flex.flex-col.overflow-hidden.rounded-xl');
+
+  cards.forEach(card => {
+    // Set correct heart icon based on saved status
+    updateHeartIcon(card);
+
+    // Attach click handler to the heart button
+    const heartBtn = card.querySelector('button.absolute.bottom-3.right-3');
+    if (heartBtn) {
+      heartBtn.addEventListener('click', (e) => {
+        e.preventDefault();       // Prevent any default button behavior
+        e.stopPropagation();      // Stop click from bubbling to card
+        toggleSave(card);         // Save or unsave the vehicle
+      });
+    }
+  });
+});
+</script>
+</body>
+</html>

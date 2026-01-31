@@ -1,0 +1,76 @@
+<!DOCTYPE html> <!-- Declares the document type as HTML5, ensuring the browser renders it correctly. -->
+<html lang="en"> <!-- Starts the HTML document with English as the language. -->
+<head> <!-- Contains metadata about the document. -->
+    <meta charset="UTF-8"> <!-- Sets the character encoding to UTF-8, supporting most characters worldwide. -->
+    <meta name="viewport" content="width=device-width, initial-scale=1.0"> <!-- Makes the page responsive on mobile devices by setting viewport width to device width and initial zoom to 1. -->
+    <title>Sign Up</title> <!-- Sets the title of the page, shown in the browser tab. -->
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js"></script> <!-- Includes the Supabase JavaScript client library from a CDN for authentication and database operations. -->
+</head> <!-- Ends the head section. -->
+<body> <!-- Starts the body section, where visible content goes. -->
+    <h1>Sign Up / Create Profile</h1> <!-- Displays a level 1 heading for the page title. -->
+    <form id="signup-form"> <!-- Starts a form element with an ID for JavaScript targeting. -->
+        <label for="email">Email:</label> <!-- Label for the email input, improving accessibility. -->
+        <input type="email" id="email" required> <!-- Input field for email, set to type 'email' for validation, and required to prevent empty submission. -->
+        <br> <!-- Adds a line break for spacing. -->
+        <label for="password">Password:</label> <!-- Label for the password input. -->
+        <input type="password" id="password" required> <!-- Input field for password, hidden for security, and required. -->
+        <br> <!-- Line break for spacing. -->
+        <label for="username">Username:</label> <!-- Label for the username input. -->
+        <input type="text" id="username" required> <!-- Input field for username, required. -->
+        <br> <!-- Line break for spacing. -->
+        <button type="submit">Sign Up</button> <!-- Button to submit the form. -->
+    </form> <!-- Ends the form. -->
+    <p>Already have an account? <a href="login.html">Log In</a></p> <!-- Paragraph with a link to the login page. -->
+
+    <script> <!-- Starts a script tag for JavaScript code. -->
+        // Replace with your Supabase URL and Anon Key from the dashboard.
+        const SUPABASE_URL = 'https://lsxkwufxagkrajekgxta.supabase.co'; // Defines a constant for the Supabase project URL.
+        const SUPABASE_KEY = 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6ImxzeGt3dWZ4YWdrcmFqZWtneHRhIiwicm9sZSI6ImFub24iLCJpYXQiOjE3Njk0MDIzNTMsImV4cCI6MjA4NDk3ODM1M30.hO3g4ohGUvYV2nLkF6dVa31z3drpohUsQ0Lt5jouAmw'; // Defines a constant for the Supabase anonymous key.
+        
+        // Initializes the Supabase client with the URL and key.
+        const supabase = Supabase.createClient(SUPABASE_URL, SUPABASE_KEY); // Creates a Supabase client instance for interacting with the service.
+        
+        // Gets the form element by its ID.
+        const form = document.getElementById('signup-form'); // Selects the signup form for event handling.
+        
+        // Adds an event listener to the form for the 'submit' event.
+        form.addEventListener('submit', async (event) => { // Attaches a function to run when the form is submitted, using async for await operations.
+            event.preventDefault(); // Prevents the default form submission behavior, which would reload the page.
+            
+            // Gets the values from the input fields.
+            const email = document.getElementById('email').value; // Retrieves the email input value.
+            const password = document.getElementById('password').value; // Retrieves the password input value.
+            const username = document.getElementById('username').value; // Retrieves the username input value.
+            
+            // Attempts to sign up the user with email and password.
+            const { data, error } = await supabase.auth.signUp({ // Calls Supabase's signUp method asynchronously, passing email and password.
+                email: email, // Passes the email to the signUp options.
+                password: password // Passes the password to the signUp options.
+            }); // Destructures the response into data and error.
+            
+            // Checks if there was an error during sign up.
+            if (error) { // If error exists, handle it.
+                alert('Error signing up: ' + error.message); // Shows an alert with the error message.
+                return; // Exits the function early.
+            }
+            
+            // If sign up succeeds, insert the profile into the profiles table.
+            if (data.user) { // Checks if a user was created in the data.
+                const { error: profileError } = await supabase // Calls Supabase to insert into the profiles table asynchronously.
+                    .from('profiles') // Selects the 'profiles' table.
+                    .insert([{ // Inserts an array with one object.
+                        id: data.user.id, // Sets the id to match the auth user's id.
+                        username: username // Sets the username from the input.
+                    }]); // Ends the insert call.
+                
+                // Checks if there was an error inserting the profile.
+                if (profileError) { // If profileError exists, handle it.
+                    alert('Error creating profile: ' + profileError.message); // Shows an alert with the profile error.
+                } else { // If no error.
+                    alert('Sign up successful! Check your email for confirmation.'); // Alerts success and prompts to check email.
+                }
+            }
+        }); // Ends the event listener.
+    </script> <!-- Ends the script tag. -->
+</body> <!-- Ends the body. -->
+</html> <!-- Ends the HTML document. -->

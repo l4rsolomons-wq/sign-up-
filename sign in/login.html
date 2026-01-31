@@ -1,0 +1,62 @@
+<!DOCTYPE html> <!-- Declares the document type as HTML5. -->
+<html lang="en"> <!-- Starts the HTML document with English language. -->
+<head> <!-- Metadata section. -->
+    <meta charset="UTF-8"> <!-- UTF-8 encoding. -->
+    <meta name="viewport" content="width=device-width, initial-scale=1.0"> <!-- Responsive viewport. -->
+    <title>Log In</title> <!-- Page title. -->
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js"></script> <!-- Supabase client CDN. -->
+</head> <!-- End head. -->
+<body> <!-- Visible content section. -->
+    <h1>Log In</h1> <!-- Heading for login. -->
+    <form id="login-form"> <!-- Form with ID for JS. -->
+        <label for="email">Email:</label> <!-- Email label. -->
+        <input type="email" id="email" required> <!-- Email input, required. -->
+        <br> <!-- Line break. -->
+        <label for="password">Password:</label> <!-- Password label. -->
+        <input type="password" id="password" required> <!-- Password input, required. -->
+        <br> <!-- Line break. -->
+        <button type="submit">Log In</button> <!-- Submit button. -->
+    </form> <!-- End form. -->
+    <p>Don't have an account? <a href="signup.html">Sign Up</a></p> <!-- Link to sign up. -->
+    <p><a href="index.html">Go to Home (if already logged in)</a></p> <!-- Direct link to home page. -->
+
+    <script> <!-- JavaScript section. -->
+        // Supabase credentials.
+        const SUPABASE_URL = 'https://lsxkwufxagkrajekgxta.supabase.co'; // Supabase URL constant.
+        const SUPABASE_KEY = 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6ImxzeGt3dWZ4YWdrcmFqZWtneHRhIiwicm9sZSI6ImFub24iLCJpYXQiOjE3Njk0MDIzNTMsImV4cCI6MjA4NDk3ODM1M30.hO3g4ohGUvYV2nLkF6dVa31z3drpohUsQ0Lt5jouAmw'; // Supabase key constant.
+        
+        // Initialize Supabase client.
+        const supabase = Supabase.createClient(SUPABASE_URL, SUPABASE_KEY); // Creates Supabase client.
+        
+        // Get form element.
+        const form = document.getElementById('login-form'); // Selects login form.
+        
+        // Add submit event listener.
+        form.addEventListener('submit', async (event) => { // Async event listener for submit.
+            event.preventDefault(); // Prevent page reload.
+            
+            // Get input values.
+            const email = document.getElementById('email').value; // Email value.
+            const password = document.getElementById('password').value; // Password value.
+            
+            // Attempt login with email and password.
+            const { data, error } = await supabase.auth.signInWithPassword({ // Calls signInWithPassword asynchronously.
+                email: email, // Passes email.
+                password: password // Passes password.
+            }); // Destructures response.
+            
+            // Handle error.
+            if (error) { // If error.
+                alert('Error logging in: ' + error.message); // Alert error.
+                return; // Exit.
+            }
+            
+            // If successful, redirect to home.
+            if (data.user) { // If user exists in data.
+                alert('Login successful!'); // Alert success.
+                window.location.href = 'index.html'; // Redirects browser to index.html.
+            }
+        }); // End listener.
+    </script> <!-- End script. -->
+</body> <!-- End body. -->
+</html> <!-- End HTML. -->
